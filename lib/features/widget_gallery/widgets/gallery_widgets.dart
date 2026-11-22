@@ -5,6 +5,7 @@ import '../../../core/constants/assets_const.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/utils/navigation.dart';
 
 /// Demo-only building blocks for the widget gallery.
 
@@ -134,7 +135,7 @@ class MissedDoseSheet extends StatelessWidget {
     final c = context.colors;
 
     void close(String msg) {
-      Navigator.of(context).pop();
+      AppNav.back();
       onDone(msg);
     }
 

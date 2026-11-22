@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- brand/primary (#0A7B6C). Native launch background so there is no
+         white flash before the Flutter splash draws. -->
+    <color name="splash_background">#0A7B6C</color>
+</resources>

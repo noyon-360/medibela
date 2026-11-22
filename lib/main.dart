@@ -4,7 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/providers/app_initializer.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_provider.dart';
-import 'features/widget_gallery/screens/widget_gallery_screen.dart';
+import 'core/utils/navigation.dart';
+import 'features/splash/screens/splash_screen.dart';
 
 Future<void> main() async {
   final container = await AppInitializer.initializeApp();
@@ -21,9 +22,10 @@ class MyApp extends ConsumerWidget {
 
     return MaterialApp(
       title: 'MediBela',
+      navigatorKey: AppNav.key,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.of(mode),
-      home: const WidgetGalleryScreen(),
+      home: const SplashScreen(),
     );
   }
 }

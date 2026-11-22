@@ -974,7 +974,8 @@ class _GalleryBody extends ConsumerWidget {
           name: '4 · AppUploadProgress / AppProgressBar',
           usedOn:
               'Prescription upload, Add record (photo), Back up to my '
-              'account · follows REAL progress, never a fake loop',
+              'account, Splash (bar only) · follows REAL progress, never a '
+              'fake loop',
           child: Column(
             crossAxisAlignment: .stretch,
             children: [
@@ -1026,6 +1027,28 @@ class _GalleryBody extends ConsumerWidget {
                     ),
                   ),
                 ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              // Splash variant: 6 tall, white on brand teal.
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                decoration: BoxDecoration(
+                  color: context.colors.primary,
+                  borderRadius: AppRadius.cardRadius,
+                ),
+                child: Center(
+                  child: SizedBox(
+                    width: AppSizes.splashBarWidth,
+                    child: AppProgressBar(
+                      value: 0.65,
+                      height: AppSizes.splashBarHeight,
+                      color: context.colors.onPrimary,
+                      trackColor: context.colors.onPrimary.withValues(
+                        alpha: 0.25,
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),

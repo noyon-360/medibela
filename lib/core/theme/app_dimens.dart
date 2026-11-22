@@ -46,6 +46,27 @@ class AppSizes {
   /// Primary button height: Standard 52 pt, Elder 64 pt.
   static const double buttonHeight = 52;
   static const double buttonHeightElder = 64;
+
+  // Splash (Figma "Splash loading" 86:209 / 86:219 / 86:229, 402 × 874).
+
+  /// White logo tile, 88 × 88, radius 28, pill icon 40.
+  static const double splashLogo = 88;
+  static const double splashLogoRadius = 28;
+  static const double splashLogoIcon = 40;
+
+  /// Tagline text box width.
+  static const double splashTaglineWidth = 260;
+
+  /// Loading bar 160 × 6; the status text sits 14 below it.
+  static const double splashBarWidth = 160;
+  static const double splashBarHeight = 6;
+  static const double splashBarLabelGap = 14;
+
+  /// Bar top at y 640 of the 874 frame, as a fraction of screen height.
+  static const double splashBarTopFraction = 640 / 874;
+
+  /// Minimum space between the tagline and the bar (large text sizes).
+  static const double splashBarMinGap = AppSpacing.xl;
 }
 
 extension AppModeContext on BuildContext {

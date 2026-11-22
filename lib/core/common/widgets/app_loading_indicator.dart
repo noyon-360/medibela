@@ -438,8 +438,19 @@ class AppSkeletonTile extends StatelessWidget {
 ///
 /// Figma "Progress bar": track 8 tall, radius 4, `bg/muted`;
 /// fill `brand/primary`.
+/// Figma "Splash loading": track 6 tall, white @ 25 %, fill white, 700 ms.
+///
+/// Used on: Prescription upload, Add record (photo), Back up to my account
+/// (via AppUploadProgress), Splash.
 class AppProgressBar extends StatelessWidget {
-  const AppProgressBar({super.key, required this.value, this.color});
+  const AppProgressBar({
+    super.key,
+    required this.value,
+    this.color,
+    this.trackColor,
+    this.height = 8,
+    this.duration = const Duration(milliseconds: 300),
+  });
 
   /// 0.0 – 1.0.
   final double value;
@@ -447,24 +458,32 @@ class AppProgressBar extends StatelessWidget {
   /// Fill colour. Defaults to `brand/primary`.
   final Color? color;
 
+  /// Track colour. Defaults to `bg/muted`.
+  final Color? trackColor;
+
+  /// Bar height; the radius is half of it.
+  final double height;
+
+  /// Ease-out time to each new value (zero with Reduce motion).
+  final Duration duration;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final target = value.clamp(0.0, 1.0);
+    final radius = BorderRadius.circular(height / 2);
 
     return Semantics(
       value: '${(target * 100).round()}%',
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: radius,
         child: SizedBox(
-          height: 8,
+          height: height,
           child: ColoredBox(
-            color: c.bgMuted,
+            color: trackColor ?? c.bgMuted,
             child: TweenAnimationBuilder<double>(
               tween: Tween(end: target),
-              duration: context.reduceMotion
-                  ? Duration.zero
-                  : const Duration(milliseconds: 300),
+              duration: context.reduceMotion ? Duration.zero : duration,
               curve: Curves.easeOut,
               builder: (context, v, _) => FractionallySizedBox(
                 alignment: AlignmentDirectional.centerStart,
@@ -472,7 +491,7 @@ class AppProgressBar extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: color ?? c.primary,
-                    borderRadius: BorderRadius.circular(4),
+                    borderRadius: radius,
                   ),
                 ),
               ),
