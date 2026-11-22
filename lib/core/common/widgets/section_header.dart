@@ -32,7 +32,7 @@ class SectionHeader extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: AppTextStyles.heading.copyWith(
+            style: context.text.heading.copyWith(
               color: context.colors.textPrimary,
             ),
             maxLines: 1,
@@ -64,7 +64,7 @@ class SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text.toUpperCase(),
-      style: AppTextStyles.overline.copyWith(
+      style: context.text.overline.copyWith(
         color: context.colors.textSecondary,
       ),
     );

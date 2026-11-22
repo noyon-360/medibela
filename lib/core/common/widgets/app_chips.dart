@@ -47,7 +47,7 @@ class AppChoiceChip extends StatelessWidget {
           ),
           child: Text(
             label,
-            style: AppTextStyles.label.copyWith(
+            style: context.text.label.copyWith(
               color: isSelected ? c.onPrimary : c.textPrimary,
             ),
           ),
@@ -144,14 +144,15 @@ class StatusChip extends StatelessWidget {
       children: [
         Text(
           symbol,
-          style: (compact ? AppTextStyles.label : AppTextStyles.bodyStrong)
+          style: (compact ? context.text.label : context.text.bodyStrong)
               .copyWith(color: color),
         ),
         SizedBox(width: compact ? AppSpacing.xxs : AppSpacing.xs),
         Text(
           label ?? word,
-          style: (compact ? AppTextStyles.caption : AppTextStyles.label)
-              .copyWith(color: color),
+          style: (compact ? context.text.caption : context.text.label).copyWith(
+            color: color,
+          ),
         ),
       ],
     );

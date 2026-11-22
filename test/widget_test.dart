@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:medibela/main.dart';
 
 void main() {
-  testWidgets('App opens on the splash, then the widget gallery', (
+  testWidgets('First launch: splash, then the Language screen', (
     WidgetTester tester,
   ) async {
     // Providers need a scope; tests use a fresh ProviderScope each time.
@@ -12,12 +12,11 @@ void main() {
     await tester.pump();
     expect(find.text('MediBela'), findsOneWidget);
 
-    // Splash lasts 2 s, then a 300 ms fade. The gallery has always-running
-    // animations, so use fixed pumps instead of pumpAndSettle.
+    // Splash lasts 2 s, then a 300 ms fade.
     await tester.pump(const Duration(seconds: 2));
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('Widget gallery'), findsOneWidget);
+    expect(find.text('Choose your language'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

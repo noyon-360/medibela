@@ -38,12 +38,12 @@ class AppDialogs {
               children: [
                 Text(
                   title,
-                  style: AppTextStyles.heading.copyWith(color: c.textPrimary),
+                  style: context.text.heading.copyWith(color: c.textPrimary),
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   message,
-                  style: AppTextStyles.body.copyWith(color: c.textSecondary),
+                  style: context.text.body.copyWith(color: c.textSecondary),
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 if (isDestructive)

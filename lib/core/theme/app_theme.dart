@@ -7,66 +7,96 @@ import 'app_text_styles.dart';
 /// The 3 modes from Figma Foundations. Selected on Settings → Accessibility.
 enum AppThemeMode { standard, elder, highContrast }
 
-/// App-wide ThemeData, one per mode.
+/// App-wide ThemeData, one per mode and script.
 ///
-///   MaterialApp(theme: AppTheme.of(mode))
+///   MaterialApp(theme: AppTheme.of(mode, script: language.script))
 ///
-/// Each theme registers the matching [AppPalette] as an extension, so
-/// `context.colors` returns the right tokens. Also fixes the Material 3
-/// default of tinting dialogs, sheets and cards with colorScheme.primary.
+/// Each theme registers the matching [AppPalette] and [AppTypography] as
+/// extensions, so `context.colors` and `context.text` return the right
+/// tokens. Also fixes the Material 3 default of tinting dialogs, sheets and
+/// cards with colorScheme.primary.
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get standard =>
-      _build(AppPalette.standard, _standardText, AppSizes.buttonHeight);
+  static ThemeData get standard => of(AppThemeMode.standard);
 
-  static ThemeData get elder =>
-      _build(AppPalette.elder, _elderText, AppSizes.buttonHeightElder);
+  static ThemeData get elder => of(AppThemeMode.elder);
 
-  static ThemeData get highContrast =>
-      _build(AppPalette.highContrast, _standardText, AppSizes.buttonHeight);
+  static ThemeData get highContrast => of(AppThemeMode.highContrast);
 
-  static ThemeData of(AppThemeMode mode) => switch (mode) {
-    AppThemeMode.standard => standard,
-    AppThemeMode.elder => elder,
-    AppThemeMode.highContrast => highContrast,
-  };
+  /// [script] comes from the app language (Bangla, Hindi and Arabic get
+  /// taller, and for Bangla / Hindi larger, text; see [AppTypography]).
+  static ThemeData of(AppThemeMode mode, {AppScript script = AppScript.latin}) {
+    final elder = mode == AppThemeMode.elder;
+    final type = AppTypography.of(script, elder: elder);
+    return switch (mode) {
+      AppThemeMode.standard => _build(
+        AppPalette.standard,
+        type,
+        _standardText(type),
+        AppSizes.buttonHeight,
+        script,
+      ),
+      AppThemeMode.elder => _build(
+        AppPalette.elder,
+        type,
+        _elderText(type),
+        AppSizes.buttonHeightElder,
+        script,
+      ),
+      AppThemeMode.highContrast => _build(
+        AppPalette.highContrast,
+        type,
+        _standardText(type),
+        AppSizes.buttonHeight,
+        script,
+      ),
+    };
+  }
 
   // Figma Text/* styles → Material TextTheme slots, so built-in widgets
   // (AppBar, ListTile, buttons, dialogs) pick up the design type.
-  static const _standardText = TextTheme(
-    displayLarge: AppTextStyles.headline,
-    displayMedium: AppTextStyles.display,
-    headlineMedium: AppTextStyles.display,
-    titleLarge: AppTextStyles.title,
-    titleMedium: AppTextStyles.heading,
-    titleSmall: AppTextStyles.bodyStrong,
-    bodyLarge: AppTextStyles.body,
-    bodyMedium: AppTextStyles.body, // default for Text()
-    bodySmall: AppTextStyles.caption,
-    labelLarge: AppTextStyles.button,
-    labelMedium: AppTextStyles.label,
-    labelSmall: AppTextStyles.overline,
+  static TextTheme _standardText(AppTypography t) => TextTheme(
+    displayLarge: t.headline,
+    displayMedium: t.display,
+    headlineMedium: t.display,
+    titleLarge: t.title,
+    titleMedium: t.heading,
+    titleSmall: t.bodyStrong,
+    bodyLarge: t.body,
+    bodyMedium: t.body, // default for Text()
+    bodySmall: t.caption,
+    labelLarge: t.button,
+    labelMedium: t.label,
+    labelSmall: t.overline,
   );
 
-  static const _elderText = TextTheme(
-    displayLarge: AppTextStyles.headline,
-    displayMedium: AppTextStyles.elderTitle,
-    headlineMedium: AppTextStyles.elderTitle,
-    titleLarge: AppTextStyles.elderTitle,
-    titleMedium: AppTextStyles.elderStrong,
-    titleSmall: AppTextStyles.elderStrong,
-    bodyLarge: AppTextStyles.elderBody,
-    bodyMedium: AppTextStyles.elderBody,
-    bodySmall: AppTextStyles.elderLabel,
-    labelLarge: AppTextStyles.elderButton,
-    labelMedium: AppTextStyles.elderLabel,
-    labelSmall: AppTextStyles.elderLabel,
+  static TextTheme _elderText(AppTypography t) => TextTheme(
+    displayLarge: t.headline,
+    displayMedium: t.elderTitle,
+    headlineMedium: t.elderTitle,
+    titleLarge: t.elderTitle,
+    titleMedium: t.elderStrong,
+    titleSmall: t.elderStrong,
+    bodyLarge: t.elderBody,
+    bodyMedium: t.elderBody,
+    bodySmall: t.elderLabel,
+    labelLarge: t.elderButton,
+    labelMedium: t.elderLabel,
+    labelSmall: t.elderLabel,
   );
 
-  static ThemeData _build(AppPalette c, TextTheme text, double buttonHeight) {
+  static ThemeData _build(
+    AppPalette c,
+    AppTypography type,
+    TextTheme text,
+    double buttonHeight,
+    AppScript script,
+  ) {
+    final fallback = AppFonts.fallbackFor(script);
     final textTheme = text.apply(
       fontFamily: AppFonts.main,
+      fontFamilyFallback: fallback,
       bodyColor: c.textPrimary,
       displayColor: c.textPrimary,
     );
@@ -76,9 +106,10 @@ class AppTheme {
       useMaterial3: true,
       brightness: .light,
       fontFamily: AppFonts.main,
+      fontFamilyFallback: fallback,
       scaffoldBackgroundColor: c.bgApp,
       textTheme: textTheme,
-      extensions: [c],
+      extensions: [c, type],
 
       colorScheme: ColorScheme.fromSeed(
         seedColor: c.primary,

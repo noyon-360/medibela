@@ -200,7 +200,7 @@ class _ActionSurfaceState extends State<_ActionSurface>
           Flexible(
             child: Text(
               widget.loadingLabel!,
-              style: (widget.labelStyle ?? AppTextStyles.button).copyWith(
+              style: (widget.labelStyle ?? context.text.button).copyWith(
                 color: fg,
               ),
               maxLines: 1,
@@ -278,10 +278,16 @@ class _ActionSurfaceState extends State<_ActionSurface>
 /// (Standard / High contrast 52, Elder 64), so every button here switches to
 /// the Figma "Button · Elder" spec automatically when Elder mode is on.
 class _ButtonSpec {
-  const _ButtonSpec._(this.height, this.isElder);
+  const _ButtonSpec._(this.height, this.isElder, this.label);
 
-  factory _ButtonSpec.of(BuildContext context) =>
-      _ButtonSpec._(context.buttonHeight, context.isElderMode);
+  factory _ButtonSpec.of(BuildContext context) {
+    final elder = context.isElderMode;
+    return _ButtonSpec._(
+      context.buttonHeight,
+      elder,
+      elder ? context.text.elderButton : context.text.button,
+    );
+  }
 
   final double height;
 
@@ -289,8 +295,8 @@ class _ButtonSpec {
   /// 28 px spinner.
   final bool isElder;
 
-  TextStyle get label =>
-      isElder ? AppTextStyles.elderButton : AppTextStyles.button;
+  /// Text/Button, or Text/Elder/Button in Elder mode.
+  final TextStyle label;
   double get iconSize => isElder ? 26 : 20;
 
   /// Figma "Button loading": 20 px, Elder 28 px.
@@ -745,7 +751,7 @@ class AppDashedButton extends StatelessWidget {
                 Flexible(
                   child: Text(
                     label,
-                    style: AppTextStyles.label.copyWith(color: c.primary),
+                    style: context.text.label.copyWith(color: c.primary),
                     maxLines: 1,
                     overflow: .ellipsis,
                   ),
@@ -819,18 +825,29 @@ class AppLinkButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onPressed,
-      borderRadius: BorderRadius.circular(AppRadius.sm),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.xxs,
-          vertical: AppSpacing.xxs,
-        ),
-        child: Text(
-          label,
-          style: AppTextStyles.label.copyWith(
-            color: color ?? context.colors.primary,
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        // Looks like plain text, but the tap area is at least 44 × 44.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minWidth: AppSizes.minTap,
+            minHeight: AppSizes.minTap,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
+            child: Align(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Text(
+                label,
+                style: context.text.label.copyWith(
+                  color: color ?? context.colors.primary,
+                ),
+              ),
+            ),
           ),
         ),
       ),

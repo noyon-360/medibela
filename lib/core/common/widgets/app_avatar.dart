@@ -30,7 +30,7 @@ class AppAvatar extends StatelessWidget {
       child: image == null
           ? Text(
               initial,
-              style: AppTextStyles.bodyStrong.copyWith(color: c.primary),
+              style: context.text.bodyStrong.copyWith(color: c.primary),
             )
           : null,
     );

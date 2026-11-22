@@ -148,6 +148,9 @@ class AppIconTile extends StatelessWidget {
 ///   - default: chevron when [onTap] is set
 ///   - [value]: right-aligned caption, e.g. "English", "8:00 AM, 8:00 PM"
 ///   - [trailing]: any widget, e.g. `AppSwitch`, a check icon, an "x"
+///   - [showChevron] false: nothing (Language rows that aren't selected)
+///
+/// [padding] defaults to 16 / 14; the Language list uses 12 / 14.
 ///
 /// Used on: Account, Language, Reminders, Voice assistant, Privacy and
 /// backup, Accessibility, Permissions, Add · Schedule, Review,
@@ -163,7 +166,14 @@ class AppListTile extends StatelessWidget {
     this.trailing,
     this.onTap,
     this.color,
+    this.showChevron = true,
+    this.padding = defaultPadding,
   });
+
+  static const EdgeInsetsGeometry defaultPadding = EdgeInsets.symmetric(
+    horizontal: AppSpacing.md,
+    vertical: 14,
+  );
 
   final String title;
   final String? subtitle;
@@ -185,9 +195,20 @@ class AppListTile extends StatelessWidget {
   /// "Delete all my data").
   final Color? color;
 
+  /// Show the default chevron on a tappable row without [trailing].
+  final bool showChevron;
+
+  final EdgeInsetsGeometry padding;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    // Elder mode: Text/Elder/Strong (22) over Text/Elder/Label (18).
+    final elder = context.isElderMode;
+    final titleStyle = elder
+        ? context.text.elderStrong
+        : context.text.bodyStrong;
+    final smallStyle = elder ? context.text.elderLabel : context.text.caption;
 
     final lead =
         leading ??
@@ -201,7 +222,7 @@ class AppListTile extends StatelessWidget {
 
     final trail =
         trailing ??
-        (onTap == null
+        (onTap == null || !showChevron
             ? null
             : AppSvg.icon(
                 AppAssets.icons.chevronRight,
@@ -213,10 +234,7 @@ class AppListTile extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppRadius.sm),
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: 14,
-        ),
+        padding: padding,
         child: Row(
           children: [
             if (lead != null) ...[lead, const SizedBox(width: 14)],
@@ -227,9 +245,7 @@ class AppListTile extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: AppTextStyles.bodyStrong.copyWith(
-                      color: color ?? c.textPrimary,
-                    ),
+                    style: titleStyle.copyWith(color: color ?? c.textPrimary),
                     maxLines: 1,
                     overflow: .ellipsis,
                   ),
@@ -237,9 +253,7 @@ class AppListTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle!,
-                      style: AppTextStyles.caption.copyWith(
-                        color: c.textSecondary,
-                      ),
+                      style: smallStyle.copyWith(color: c.textSecondary),
                       maxLines: 2,
                       overflow: .ellipsis,
                     ),
@@ -249,10 +263,7 @@ class AppListTile extends StatelessWidget {
             ),
             if (value != null) ...[
               const SizedBox(width: AppSpacing.xs),
-              Text(
-                value!,
-                style: AppTextStyles.caption.copyWith(color: c.textSecondary),
-              ),
+              Text(value!, style: smallStyle.copyWith(color: c.textSecondary)),
             ],
             if (trail != null) ...[const SizedBox(width: AppSpacing.sm), trail],
           ],

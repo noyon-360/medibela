@@ -1,0 +1,118 @@
+{
+  "@@locale": "en",
+  "@_NOTE": {
+    "description": "English is the source. bn / ar / hi / es / fr are first drafts and need a native-speaker review before release."
+  },
+  "languageTitle": "Choose your language",
+  "@languageTitle": {
+    "description": "Language screen (onboarding) title."
+  },
+  "languageSubtitle": "You can change this anytime in Settings.",
+  "@languageSubtitle": {
+    "description": "Language screen subtitle under the title."
+  },
+  "languageSearchHint": "Search language",
+  "@languageSearchHint": {
+    "description": "Placeholder of the search box on the Language screen."
+  },
+  "languageNoResults": "No language found",
+  "@languageNoResults": {
+    "description": "Shown on the Language screen when the search matches nothing."
+  },
+  "continueButton": "Continue",
+  "@continueButton": {
+    "description": "Main button that moves to the next onboarding step."
+  },
+  "languageNameEnglish": "English",
+  "@languageNameEnglish": {
+    "description": "Name of the English language, written in the current app language."
+  },
+  "languageNameBangla": "Bangla",
+  "@languageNameBangla": {
+    "description": "Name of the Bangla (Bengali) language, written in the current app language."
+  },
+  "languageNameArabic": "Arabic",
+  "@languageNameArabic": {
+    "description": "Name of the Arabic language, written in the current app language."
+  },
+  "languageNameHindi": "Hindi",
+  "@languageNameHindi": {
+    "description": "Name of the Hindi language, written in the current app language."
+  },
+  "languageNameSpanish": "Spanish",
+  "@languageNameSpanish": {
+    "description": "Name of the Spanish language, written in the current app language."
+  },
+  "languageNameFrench": "French",
+  "@languageNameFrench": {
+    "description": "Name of the French language, written in the current app language."
+  },
+  "introSkip": "Skip",
+  "@introSkip": {
+    "description": "Intro (onboarding): link at the top that skips the intro pages."
+  },
+  "introNext": "Next",
+  "@introNext": {
+    "description": "Intro: main button on pages 1 and 2."
+  },
+  "introGetStarted": "Get started",
+  "@introGetStarted": {
+    "description": "Intro: main button on the last page."
+  },
+  "introRemindersTitle": "Never miss a dose",
+  "@introRemindersTitle": {
+    "description": "Intro page 1 title."
+  },
+  "introRemindersBody": "Gentle reminders for every medicine, with a clear alarm you can trust.",
+  "@introRemindersBody": {
+    "description": "Intro page 1 text."
+  },
+  "introScanTitle": "Scan the pack, see the medicine",
+  "@introScanTitle": {
+    "description": "Intro page 2 title."
+  },
+  "introScanBody": "Add medicines with a photo so you always recognise the right one.",
+  "@introScanBody": {
+    "description": "Intro page 2 text."
+  },
+  "introFamilyTitle": "Care that includes family",
+  "@introFamilyTitle": {
+    "description": "Intro page 3 title."
+  },
+  "introFamilyBody": "Share with a caregiver so someone is there when you need them.",
+  "@introFamilyBody": {
+    "description": "Intro page 3 text."
+  },
+  "introPageLabel": "Page {current} of {total}",
+  "@introPageLabel": {
+    "description": "Intro: screen-reader label of the page dots.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "introArtReminder": "8:00 AM · Take Paracetamol",
+  "@introArtReminder": {
+    "description": "Intro page 1 animation: sample reminder card in the picture (example time and medicine)."
+  },
+  "introArtScanResult": "Paracetamol 500 mg",
+  "@introArtScanResult": {
+    "description": "Intro page 2 animation: sample medicine name shown after the scan."
+  },
+  "introArtFamilyDose": "Amma took her dose",
+  "@introArtFamilyDose": {
+    "description": "Intro page 3 animation: sample card a caregiver sees. 'Amma' is a person's name (mother); keep it as a name."
+  },
+  "introArtYou": "You",
+  "@introArtYou": {
+    "description": "Intro page 3 animation: label under the user's circle."
+  },
+  "introArtCaregiver": "Caregiver",
+  "@introArtCaregiver": {
+    "description": "Intro page 3 animation: label under the caregiver's circle."
+  }
+}

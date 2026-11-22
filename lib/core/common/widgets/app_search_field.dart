@@ -54,6 +54,10 @@ class AppSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    // Elder mode: Text/Elder/Body (22 pt).
+    final textStyle = context.isElderMode
+        ? context.text.elderBody
+        : context.text.body;
 
     // No fixed height: 12 + 24 (Text/Body line) + 12 = the Figma 48, and
     // the bar can still grow when the text gets bigger (large system font,
@@ -71,14 +75,14 @@ class AppSearchField extends StatelessWidget {
         textInputAction: .search,
         textAlignVertical: .center,
         cursorColor: c.primary,
-        style: AppTextStyles.body.copyWith(color: c.textPrimary),
+        style: textStyle.copyWith(color: c.textPrimary),
         decoration: InputDecoration(
           isDense: true,
           filled: true,
           fillColor: c.bgCard,
           hintText: hint,
           hintMaxLines: 1,
-          hintStyle: AppTextStyles.body.copyWith(color: c.textSecondary),
+          hintStyle: textStyle.copyWith(color: c.textSecondary),
           contentPadding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
           prefixIcon: Padding(
             padding: const EdgeInsets.only(

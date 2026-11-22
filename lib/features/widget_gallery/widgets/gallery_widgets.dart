@@ -21,7 +21,7 @@ class GallerySection extends StatelessWidget {
       padding: const EdgeInsets.only(top: AppSpacing.xl, bottom: AppSpacing.xs),
       child: Text(
         title,
-        style: AppTextStyles.title.copyWith(color: context.colors.primary),
+        style: context.text.title.copyWith(color: context.colors.primary),
       ),
     );
   }
@@ -51,7 +51,7 @@ class GalleryDemo extends StatelessWidget {
         children: [
           Text(
             name,
-            style: AppTextStyles.bodyStrong.copyWith(color: c.textPrimary),
+            style: context.text.bodyStrong.copyWith(color: c.textPrimary),
           ),
           const SizedBox(height: 2),
           Text.rich(
@@ -59,7 +59,7 @@ class GalleryDemo extends StatelessWidget {
               children: [
                 TextSpan(
                   text: 'Used on: ',
-                  style: AppTextStyles.caption.copyWith(
+                  style: context.text.caption.copyWith(
                     color: c.primary,
                     fontWeight: .w600,
                   ),
@@ -67,7 +67,7 @@ class GalleryDemo extends StatelessWidget {
                 TextSpan(text: usedOn),
               ],
             ),
-            style: AppTextStyles.caption.copyWith(color: c.textSecondary),
+            style: context.text.caption.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: AppSpacing.sm),
           child,
@@ -114,10 +114,10 @@ class VoiceChoiceCard extends StatelessWidget {
               : AssistantOrbState.still,
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(title, style: AppTextStyles.bodyStrong),
+        Text(title, style: context.text.bodyStrong),
         Text(
           subtitle,
-          style: AppTextStyles.caption.copyWith(color: c.textSecondary),
+          style: context.text.caption.copyWith(color: c.textSecondary),
         ),
       ],
     );

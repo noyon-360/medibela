@@ -170,15 +170,13 @@ class _AppTextFieldState extends State<AppTextField> {
                 inputFormatters: widget.inputFormatters,
                 autofillHints: widget.autofillHints,
                 cursorColor: c.primary,
-                style: AppTextStyles.body.copyWith(color: c.textPrimary),
+                style: context.text.body.copyWith(color: c.textPrimary),
                 decoration: InputDecoration(
                   isDense: true,
                   filled: true,
                   fillColor: widget.enabled ? c.bgCard : c.bgMuted,
                   hintText: widget.hint,
-                  hintStyle: AppTextStyles.body.copyWith(
-                    color: c.textSecondary,
-                  ),
+                  hintStyle: context.text.body.copyWith(color: c.textSecondary),
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.md,
                     vertical: 14,
@@ -218,7 +216,7 @@ class _AppTextFieldState extends State<AppTextField> {
               const SizedBox(height: 6),
               Text(
                 state.errorText!,
-                style: AppTextStyles.caption.copyWith(color: c.statusMissed),
+                style: context.text.caption.copyWith(color: c.statusMissed),
               ),
             ],
           ],
@@ -233,7 +231,7 @@ class _AppTextFieldState extends State<AppTextField> {
         if (widget.label != null) ...[
           Text(
             widget.label!,
-            style: AppTextStyles.label.copyWith(color: c.textPrimary),
+            style: context.text.label.copyWith(color: c.textPrimary),
           ),
           const SizedBox(height: AppSpacing.xs),
         ],

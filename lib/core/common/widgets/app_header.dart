@@ -62,9 +62,9 @@ class AppHeader extends StatelessWidget {
   ///     crossAxisAlignment: .start,
   ///     mainAxisSize: .min,
   ///     children: [
-  ///       Text('Good morning', style: AppTextStyles.caption
+  ///       Text('Good morning', style: context.text.caption
   ///           .copyWith(color: context.colors.textSecondary)),
-  ///       Text('Noyon', style: AppTextStyles.heading),
+  ///       Text('Noyon', style: context.text.heading),
   ///     ],
   ///   ),
   ///   trailing: AppIconButton(icon: AppAssets.icons.bell, onSimplePressed: ...),
@@ -136,7 +136,7 @@ class AppHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title!,
-              style: (_large ? AppTextStyles.title : AppTextStyles.heading)
+              style: (_large ? context.text.title : context.text.heading)
                   .copyWith(color: c.textPrimary),
               maxLines: 1,
               overflow: .ellipsis,

@@ -116,7 +116,7 @@ class _NavButton extends StatelessWidget {
               const SizedBox(height: AppSpacing.xxs),
               Text(
                 item.label,
-                style: AppTextStyles.caption.copyWith(color: color),
+                style: context.text.caption.copyWith(color: color),
                 maxLines: 1,
                 overflow: .ellipsis,
               ),

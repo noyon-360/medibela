@@ -184,7 +184,7 @@ class AppLoadingIndicator extends StatelessWidget {
           Text(
             text,
             textAlign: .center,
-            style: (elder ? AppTextStyles.elderLabel : AppTextStyles.label)
+            style: (elder ? context.text.elderLabel : context.text.label)
                 .copyWith(color: c.textPrimary),
           ),
         ],
@@ -552,9 +552,7 @@ class AppUploadProgress extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: AppTextStyles.bodyStrong.copyWith(
-                    color: c.textPrimary,
-                  ),
+                  style: context.text.bodyStrong.copyWith(color: c.textPrimary),
                   maxLines: 1,
                   overflow: .ellipsis,
                 ),
@@ -572,7 +570,7 @@ class AppUploadProgress extends StatelessWidget {
               Expanded(
                 child: Text(
                   offline ? offlineLabel : '${(progress * 100).round()}%',
-                  style: AppTextStyles.label.copyWith(color: c.textPrimary),
+                  style: context.text.label.copyWith(color: c.textPrimary),
                 ),
               ),
               if (onCancel != null && !offline)

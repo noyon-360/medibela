@@ -3,8 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:medibela/core/theme/app_text_styles.dart';
 import 'package:medibela/core/theme/app_theme.dart';
+import 'package:medibela/core/utils/l10n.dart';
 import 'package:medibela/core/utils/navigation.dart';
+import 'package:medibela/features/language/controller/language_controller.dart';
+import 'package:medibela/features/language/models/app_language.dart';
+import 'package:medibela/features/onboarding/controller/onboarding_controller.dart';
+import 'package:medibela/features/language/screens/language_screen.dart';
 import 'package:medibela/features/splash/controller/splash_controller.dart';
 import 'package:medibela/features/splash/screens/splash_screen.dart';
 
@@ -32,6 +38,53 @@ void main() {
 
       await tester.pump(SplashTiming.stage + SplashTiming.readyHold);
       expect(sub.read().next, SplashNext.language);
+    });
+
+    Future<SplashNext?> nextFor(
+      WidgetTester tester, {
+      AppLanguage? language,
+      bool onboardingDone = false,
+    }) async {
+      final container = ProviderContainer(
+        overrides: [
+          savedLanguageProvider.overrideWithValue(language),
+          savedOnboardingDoneProvider.overrideWithValue(onboardingDone),
+        ],
+      );
+      addTearDown(container.dispose);
+      final sub = container.listen(splashProvider, (_, _) {});
+      addTearDown(sub.close);
+
+      await tester.pump();
+      await tester.pump(SplashTiming.stage);
+      await tester.pump(SplashTiming.stage + SplashTiming.readyHold);
+      return sub.read().next;
+    }
+
+    testWidgets('language saved but onboarding unfinished → Language', (
+      tester,
+    ) async {
+      expect(
+        await nextFor(tester, language: AppLanguage.bangla),
+        SplashNext.language,
+      );
+    });
+
+    testWidgets('onboarding finished → Home', (tester) async {
+      expect(
+        await nextFor(
+          tester,
+          language: AppLanguage.bangla,
+          onboardingDone: true,
+        ),
+        SplashNext.home,
+      );
+    });
+
+    testWidgets('onboarding finished → Home, whatever the language', (
+      tester,
+    ) async {
+      expect(await nextFor(tester, onboardingDone: true), SplashNext.home);
     });
 
     testWidgets('waits for slow start-up work before frame 3', (tester) async {
@@ -70,6 +123,8 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             navigatorKey: AppNav.key,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: AppTheme.of(mode),
             home: MediaQuery(
               data: MediaQueryData(
@@ -127,6 +182,8 @@ void main() {
         ProviderScope(
           child: MaterialApp(
             navigatorKey: AppNav.key,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: AppTheme.of(AppThemeMode.standard),
             home: const Directionality(
               textDirection: TextDirection.rtl,
@@ -141,12 +198,48 @@ void main() {
       await finish(tester);
     });
 
+    testWidgets('stays English, Figma sizes and LTR in any app language', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            navigatorKey: AppNav.key,
+            locale: AppLanguage.arabic.locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: AppTheme.of(
+              AppThemeMode.standard,
+              script: AppLanguage.arabic.script,
+            ),
+            home: const SplashScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1500));
+
+      final tagline = find.text(
+        'Your medicines, on time. Your health, in one place.',
+      );
+      expect(tagline, findsOneWidget);
+      expect(find.text('Getting things ready…'), findsOneWidget);
+      expect(
+        tester.widget<Text>(tagline).style!.height,
+        AppTextStyles.body.height,
+      );
+      expect(Directionality.of(tester.element(tagline)), TextDirection.ltr);
+      await finish(tester);
+    });
+
     testWidgets('replaces itself with the next screen when done', (
       tester,
     ) async {
       await pumpSplash(tester);
       await finish(tester);
       expect(find.byType(SplashScreen), findsNothing);
+      // First launch (nothing saved) → Language screen.
+      expect(find.byType(LanguageScreen), findsOneWidget);
     });
   });
 }

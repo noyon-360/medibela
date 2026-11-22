@@ -167,11 +167,11 @@ class _GalleryBody extends ConsumerWidget {
               children: [
                 Text(
                   'Good morning',
-                  style: AppTextStyles.caption.copyWith(color: c.textSecondary),
+                  style: context.text.caption.copyWith(color: c.textSecondary),
                 ),
                 Text(
                   'Noyon',
-                  style: AppTextStyles.heading.copyWith(color: c.textPrimary),
+                  style: context.text.heading.copyWith(color: c.textPrimary),
                 ),
               ],
             ),
@@ -209,7 +209,7 @@ class _GalleryBody extends ConsumerWidget {
         ),
         GalleryDemo(
           name: 'AppPageDots',
-          usedOn: 'Intro 1–3 (onboarding carousel)',
+          usedOn: 'Intro 1–3 (onboarding carousel): active 24×8, dots 8×8',
           child: Row(
             children: [
               Consumer(
@@ -590,7 +590,7 @@ class _GalleryBody extends ConsumerWidget {
         GalleryDemo(
           name: 'AppCardGroup + AppListTile + AppIconTile',
           usedOn:
-              'Account, Reminders, Privacy and backup, Accessibility, '
+              'Account, Language, Reminders, Privacy and backup, Accessibility, '
               'Add · Schedule, Review, Medicine detail, Add medicine',
           child: AppCardGroup(
             children: [
@@ -655,6 +655,39 @@ class _GalleryBody extends ConsumerWidget {
                 icon: AppAssets.icons.trash,
                 color: c.statusMissed,
                 onTap: () => _toast(context, 'Danger row'),
+              ),
+            ],
+          ),
+        ),
+        GalleryDemo(
+          name: 'AppListTile · selectable (showChevron: false, padding)',
+          usedOn: 'Language (onboarding), via LanguageTile',
+          child: AppCardGroup(
+            children: [
+              AppListTile(
+                title: 'English',
+                subtitle: 'English',
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm,
+                  vertical: 14,
+                ),
+                showChevron: false,
+                trailing: AppSvg.icon(
+                  AppAssets.icons.check,
+                  size: 22,
+                  color: c.primary,
+                ),
+                onTap: () => _toast(context, 'English'),
+              ),
+              AppListTile(
+                title: 'বাংলা',
+                subtitle: 'Bangla',
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm,
+                  vertical: 14,
+                ),
+                showChevron: false,
+                onTap: () => _toast(context, 'বাংলা'),
               ),
             ],
           ),
@@ -747,7 +780,7 @@ class _GalleryBody extends ConsumerWidget {
               const SizedBox(width: AppSpacing.xs),
               Text(
                 'Read this aloud',
-                style: AppTextStyles.label.copyWith(color: c.textPrimary),
+                style: context.text.label.copyWith(color: c.textPrimary),
               ),
             ],
           ),

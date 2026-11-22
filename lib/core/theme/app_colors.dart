@@ -156,6 +156,10 @@ class AppColors {
   /// #0E1B2C @ 6%. `Elevation/Card` drop shadow color. See AppShadows.card.
   static const shadowCard = Color(0x0F0E1B2C);
 
+  /// #0E1B2C @ 10%. `Elevation/Raised` drop shadow color: cards that float
+  /// over a picture (the intro animation cards). See AppShadows.raised.
+  static const shadowRaised = Color(0x1A0E1B2C);
+
   /// #000000 @ 40%. Scrim behind bottom sheets (Missed dose sheet,
   /// Assistant sheet) and dialogs. Not a Figma variable.
   static const overlay = Color(0x66000000);

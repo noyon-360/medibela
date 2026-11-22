@@ -74,25 +74,25 @@ class AppBanner extends StatelessWidget {
         c.bgMuted,
         c.textPrimary,
         null,
-        AppTextStyles.label,
+        context.text.label,
       ),
       AppBannerType.note => (
         c.bgMuted,
         c.textSecondary,
         AppAssets.icons.info,
-        AppTextStyles.caption,
+        context.text.caption,
       ),
       AppBannerType.offer => (
         c.accentOfferSoft,
         c.textPrimary,
         null,
-        AppTextStyles.label,
+        context.text.label,
       ),
       AppBannerType.danger => (
         c.emergencyBg,
         c.emergencyText,
         AppAssets.icons.alert,
-        AppTextStyles.label,
+        context.text.label,
       ),
     };
     final iconPath = icon ?? defaultIcon;

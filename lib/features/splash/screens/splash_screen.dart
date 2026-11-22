@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/navigation.dart';
+import '../../language/screens/language_screen.dart';
 import '../../widget_gallery/screens/widget_gallery_screen.dart';
 import '../controller/splash_controller.dart';
 import '../widgets/splash_logo.dart';
@@ -54,83 +55,91 @@ class SplashScreen extends ConsumerWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       // Figma shows the dark status bar on the teal splash.
       value: SystemUiOverlayStyle.dark,
-      child: Scaffold(
-        backgroundColor: c.primary,
-        body: CustomMultiChildLayout(
-          delegate: _SplashLayout(safe: MediaQuery.paddingOf(context)),
-          children: [
-            LayoutId(
-              id: _SplashSlot.brand,
-              child: Padding(
-                padding: AppSpacing.screenPadding,
-                child: Column(
-                  mainAxisSize: .min,
-                  children: [
-                    fade(
-                      showBrand,
-                      SplashLogo(
-                        pillTurns: showBrand || reduceMotion
-                            ? 0
-                            : _pillStartTurns,
-                        duration: anim,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    fade(
-                      showBrand,
-                      Text(
-                        'MediBela',
-                        textAlign: .center,
-                        style: AppTextStyles.headline.copyWith(color: onBrand),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    fade(
-                      showTagline,
-                      SizedBox(
-                        width: AppSizes.splashTaglineWidth,
-                        child: Text(
-                          'Your medicines, on time. Your health, in one place.',
-                          textAlign: .center,
-                          style: AppTextStyles.body.copyWith(color: onBrand),
+      // The splash is always English (brand screen), whatever the app
+      // language: fixed strings, the Figma Latin styles (AppTextStyles, not
+      // context.text) and left-to-right, so the bar fills from the left.
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: Scaffold(
+          backgroundColor: c.primary,
+          body: CustomMultiChildLayout(
+            delegate: _SplashLayout(safe: MediaQuery.paddingOf(context)),
+            children: [
+              LayoutId(
+                id: _SplashSlot.brand,
+                child: Padding(
+                  padding: AppSpacing.screenPadding,
+                  child: Column(
+                    mainAxisSize: .min,
+                    children: [
+                      fade(
+                        showBrand,
+                        SplashLogo(
+                          pillTurns: showBrand || reduceMotion
+                              ? 0
+                              : _pillStartTurns,
+                          duration: anim,
                         ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: AppSpacing.md),
+                      fade(
+                        showBrand,
+                        Text(
+                          'MediBela',
+                          textAlign: .center,
+                          style: AppTextStyles.headline.copyWith(
+                            color: onBrand,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      fade(
+                        showTagline,
+                        SizedBox(
+                          width: AppSizes.splashTaglineWidth,
+                          child: Text(
+                            'Your medicines, on time. Your health, in one place.',
+                            textAlign: .center,
+                            style: AppTextStyles.body.copyWith(color: onBrand),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            LayoutId(
-              id: _SplashSlot.bar,
-              child: fade(
-                showBrand,
-                Column(
-                  mainAxisSize: .min,
-                  children: [
-                    SizedBox(
-                      width: AppSizes.splashBarWidth,
-                      child: AppProgressBar(
-                        value: progress,
-                        height: AppSizes.splashBarHeight,
-                        color: onBrand,
-                        trackColor: onBrand.withValues(alpha: 0.25),
-                        duration: SplashTiming.stage,
+              LayoutId(
+                id: _SplashSlot.bar,
+                child: fade(
+                  showBrand,
+                  Column(
+                    mainAxisSize: .min,
+                    children: [
+                      SizedBox(
+                        width: AppSizes.splashBarWidth,
+                        child: AppProgressBar(
+                          value: progress,
+                          height: AppSizes.splashBarHeight,
+                          color: onBrand,
+                          trackColor: onBrand.withValues(alpha: 0.25),
+                          duration: SplashTiming.stage,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: AppSizes.splashBarLabelGap),
-                    Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        'Getting things ready…',
-                        textAlign: .center,
-                        style: AppTextStyles.caption.copyWith(color: onBrand),
+                      const SizedBox(height: AppSizes.splashBarLabelGap),
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          'Getting things ready…',
+                          textAlign: .center,
+                          style: AppTextStyles.caption.copyWith(color: onBrand),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -141,10 +150,9 @@ class SplashScreen extends ConsumerWidget {
   /// Replaces the splash (nothing to go back to). AppNav handles Reduce
   /// motion.
   void _goTo(SplashNext next) {
-    // TODO(routes): Language screen (first launch) and Home don't exist
-    // yet; both open the widget gallery for now.
+    // TODO(routes): Home doesn't exist yet; it opens the widget gallery.
     final Widget page = switch (next) {
-      SplashNext.language => const WidgetGalleryScreen(),
+      SplashNext.language => const LanguageScreen(),
       SplashNext.home => const WidgetGalleryScreen(),
     };
     AppNav.off<void>(page, transition: .fade, duration: SplashTiming.exitFade);

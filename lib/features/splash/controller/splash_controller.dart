@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../onboarding/controller/onboarding_controller.dart';
+
 /// Figma "Loading · Animation" → 6 · Splash loading:
 /// "A thin progress bar fills while the app opens (local database,
 /// language, alarms). Show for 2 s at most. After it ends, go to the
@@ -124,12 +126,13 @@ class SplashController extends Notifier<SplashState> {
 
     await Future<void>.delayed(SplashTiming.stage + SplashTiming.readyHold);
     if (!ref.mounted) return;
-    state = state.copyWith(
-      next: _isFirstLaunch() ? SplashNext.language : SplashNext.home,
-    );
+    state = state.copyWith(next: _nextScreen());
   }
 
-  // TODO(storage): read a "language chosen" flag from secure storage once
-  // it exists. Until then every launch counts as the first one.
-  bool _isFirstLaunch() => true;
+  /// Onboarding finished → Home; otherwise the whole onboarding again from
+  /// the Language screen (a saved language is preselected there, it doesn't
+  /// skip the screen). Read at start-up by AppInitializer from secure storage.
+  SplashNext _nextScreen() => ref.read(savedOnboardingDoneProvider)
+      ? SplashNext.home
+      : SplashNext.language;
 }
