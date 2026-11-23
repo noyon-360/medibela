@@ -3,13 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:medibela/features/bottom/screens/bottom_nav_screen.dart';
 
 import '../../../core/common/widgets/widgets.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/navigation.dart';
-import '../../home/screens/home_screen.dart';
 import '../../intro/models/intro_page.dart';
 import '../../intro/screens/intro_screen.dart';
 import '../../language/screens/language_screen.dart';
@@ -155,7 +155,7 @@ class SplashScreen extends ConsumerWidget {
     final Widget page = switch (next) {
       SplashNext.language => const LanguageScreen(),
       SplashNext.intro => const IntroScreen(mode: IntroMode.update),
-      SplashNext.home => const HomeScreen(),
+      SplashNext.home => const BottomNavScreen(),
     };
     AppNav.off<void>(page, transition: .fade, duration: SplashTiming.exitFade);
   }

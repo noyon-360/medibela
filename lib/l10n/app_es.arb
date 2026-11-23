@@ -86,5 +86,10 @@
   "accountPasswordRequired": "Escribe una contraseña",
   "accountPasswordTooShort": "Usa al menos {min} caracteres",
   "accountUnavailable": "Las cuentas aún no están disponibles. Puedes omitir este paso y usar MediBela sin conexión.",
-  "accountFailed": "Algo salió mal. Inténtalo de nuevo."
+  "accountFailed": "Algo salió mal. Inténtalo de nuevo.",
+  "navHome": "Inicio",
+  "navMedicines": "Medicinas",
+  "navStore": "Tienda",
+  "navOrders": "Pedidos",
+  "navAccount": "Cuenta"
 }

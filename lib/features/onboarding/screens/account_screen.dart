@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:medibela/features/bottom/screens/bottom_nav_screen.dart';
 
 import '../../../core/common/widgets/widgets.dart';
 import '../../../core/constants/assets_const.dart';
@@ -9,7 +10,6 @@ import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/l10n.dart';
 import '../../../core/utils/navigation.dart';
-import '../../home/screens/home_screen.dart';
 import '../controller/account_controller.dart';
 import '../repo/auth_repo.dart';
 import '../widgets/onboarding_heading.dart';
@@ -218,5 +218,5 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     ..showSnackBar(SnackBar(content: Text(text)));
 
   /// Onboarding is over: nothing to go back to.
-  static void _openHome() => AppNav.offAll<void>(const HomeScreen());
+  static void _openHome() => AppNav.offAll<void>(const BottomNavScreen());
 }

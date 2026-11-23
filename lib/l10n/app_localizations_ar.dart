@@ -290,4 +290,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountFailed => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navMedicines => 'الأدوية';
+
+  @override
+  String get navStore => 'المتجر';
+
+  @override
+  String get navOrders => 'الطلبات';
+
+  @override
+  String get navAccount => 'الحساب';
 }

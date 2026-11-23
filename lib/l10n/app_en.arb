@@ -373,5 +373,25 @@
   "accountFailed": "Something went wrong. Please try again.",
   "@accountFailed": {
     "description": "Account: generic error when sign-up fails."
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Bottom nav: 'Home' tab label (keep short, about 10 characters)."
+  },
+  "navMedicines": "Medicines",
+  "@navMedicines": {
+    "description": "Bottom nav: 'Medicines' tab label (keep short, about 10 characters)."
+  },
+  "navStore": "Store",
+  "@navStore": {
+    "description": "Bottom nav: 'Store' tab label (keep short, about 10 characters)."
+  },
+  "navOrders": "Orders",
+  "@navOrders": {
+    "description": "Bottom nav: 'Orders' tab label (keep short, about 10 characters)."
+  },
+  "navAccount": "Account",
+  "@navAccount": {
+    "description": "Bottom nav: 'Account' tab label (keep short, about 10 characters)."
   }
 }

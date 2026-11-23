@@ -295,4 +295,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountFailed => 'Une erreur s\'est produite. Réessayez.';
+
+  @override
+  String get navHome => 'Accueil';
+
+  @override
+  String get navMedicines => 'Médicaments';
+
+  @override
+  String get navStore => 'Boutique';
+
+  @override
+  String get navOrders => 'Commandes';
+
+  @override
+  String get navAccount => 'Compte';
 }

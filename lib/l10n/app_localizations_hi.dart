@@ -290,4 +290,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get accountFailed => 'कुछ गड़बड़ हो गई। फिर से कोशिश करें।';
+
+  @override
+  String get navHome => 'होम';
+
+  @override
+  String get navMedicines => 'दवाइयाँ';
+
+  @override
+  String get navStore => 'स्टोर';
+
+  @override
+  String get navOrders => 'ऑर्डर';
+
+  @override
+  String get navAccount => 'खाता';
 }

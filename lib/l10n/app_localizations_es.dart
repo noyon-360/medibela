@@ -294,4 +294,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get accountFailed => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navMedicines => 'Medicinas';
+
+  @override
+  String get navStore => 'Tienda';
+
+  @override
+  String get navOrders => 'Pedidos';
+
+  @override
+  String get navAccount => 'Cuenta';
 }

@@ -627,6 +627,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get accountFailed;
+
+  /// Bottom nav: 'Home' tab label (keep short, about 10 characters).
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Bottom nav: 'Medicines' tab label (keep short, about 10 characters).
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get navMedicines;
+
+  /// Bottom nav: 'Store' tab label (keep short, about 10 characters).
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get navStore;
+
+  /// Bottom nav: 'Orders' tab label (keep short, about 10 characters).
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get navOrders;
+
+  /// Bottom nav: 'Account' tab label (keep short, about 10 characters).
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get navAccount;
 }
 
 class _AppLocalizationsDelegate

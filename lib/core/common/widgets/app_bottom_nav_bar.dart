@@ -5,6 +5,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_dimens.dart';
 import '../../theme/app_text_styles.dart';
 import '../../utils/app_svg.dart';
+import '../../utils/l10n.dart';
 
 /// One tab in [AppBottomNavBar].
 class AppNavItem {
@@ -22,7 +23,7 @@ class AppNavItem {
 /// padding 10 top / 20 horizontal, items spaced between.
 /// Item: 60 wide, icon 24 → 4px gap → Text/Caption (13 Regular).
 /// Active: `brand/primary`. Inactive: `text/secondary`.
-/// Used on: Home, Today, Medicines, Store home, Orders, Account.
+/// Used on: BottomNavScreen (Home, Medicines, Store, Orders, Account).
 ///
 /// Pass it to `AppScaffold(bottomBar: ...)`.
 class AppBottomNavBar extends StatelessWidget {
@@ -33,15 +34,19 @@ class AppBottomNavBar extends StatelessWidget {
     this.items,
   });
 
-  /// The Figma tabs, in order. Built lazily because `AppAssets.icons`
-  /// paths aren't const.
-  static List<AppNavItem> get defaultItems => [
-    AppNavItem(label: 'Home', icon: AppAssets.icons.home),
-    AppNavItem(label: 'Medicines', icon: AppAssets.icons.pill),
-    AppNavItem(label: 'Store', icon: AppAssets.icons.store),
-    AppNavItem(label: 'Orders', icon: AppAssets.icons.package),
-    AppNavItem(label: 'Account', icon: AppAssets.icons.user),
-  ];
+  /// The Figma tabs, in order, with labels in the app language. Built per
+  /// call because labels need [context] and `AppAssets.icons` paths aren't
+  /// const.
+  static List<AppNavItem> defaultItems(BuildContext context) {
+    final l10n = context.l10n;
+    return [
+      AppNavItem(label: l10n.navHome, icon: AppAssets.icons.home),
+      AppNavItem(label: l10n.navMedicines, icon: AppAssets.icons.pill),
+      AppNavItem(label: l10n.navStore, icon: AppAssets.icons.store),
+      AppNavItem(label: l10n.navOrders, icon: AppAssets.icons.package),
+      AppNavItem(label: l10n.navAccount, icon: AppAssets.icons.user),
+    ];
+  }
 
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -52,7 +57,7 @@ class AppBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final tabs = items ?? defaultItems;
+    final tabs = items ?? defaultItems(context);
 
     return DecoratedBox(
       decoration: BoxDecoration(

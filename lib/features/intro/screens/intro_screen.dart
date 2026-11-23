@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:medibela/features/bottom/screens/bottom_nav_screen.dart';
 
 import '../../../core/common/widgets/widgets.dart';
 import '../../../core/theme/app_colors.dart';
@@ -7,7 +8,6 @@ import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/l10n.dart';
 import '../../../core/utils/navigation.dart';
-import '../../home/screens/home_screen.dart';
 import '../../onboarding/screens/user_type_screen.dart';
 import '../controller/intro_controller.dart';
 import '../models/intro_page.dart';
@@ -170,7 +170,7 @@ class _IntroScreenState extends ConsumerState<IntroScreen>
     ref.read(_provider.notifier).finish();
     final Widget next = switch (widget.mode) {
       IntroMode.onboarding => const UserTypeScreen(),
-      IntroMode.update => const HomeScreen(),
+      IntroMode.update => const BottomNavScreen(),
     };
     AppNav.off<void>(next);
   }

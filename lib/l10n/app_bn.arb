@@ -86,5 +86,10 @@
   "accountPasswordRequired": "একটি পাসওয়ার্ড লিখুন",
   "accountPasswordTooShort": "কমপক্ষে {min}টি অক্ষর দিন",
   "accountUnavailable": "অ্যাকাউন্ট এখনো চালু হয়নি। আপনি এড়িয়ে গিয়ে অফলাইনে MediBela ব্যবহার করতে পারেন।",
-  "accountFailed": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।"
+  "accountFailed": "কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।",
+  "navHome": "হোম",
+  "navMedicines": "ওষুধ",
+  "navStore": "স্টোর",
+  "navOrders": "অর্ডার",
+  "navAccount": "অ্যাকাউন্ট"
 }

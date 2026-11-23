@@ -290,4 +290,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get accountFailed => 'কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।';
+
+  @override
+  String get navHome => 'হোম';
+
+  @override
+  String get navMedicines => 'ওষুধ';
+
+  @override
+  String get navStore => 'স্টোর';
+
+  @override
+  String get navOrders => 'অর্ডার';
+
+  @override
+  String get navAccount => 'অ্যাকাউন্ট';
 }

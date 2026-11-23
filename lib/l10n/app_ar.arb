@@ -86,5 +86,10 @@
   "accountPasswordRequired": "أدخل كلمة مرور",
   "accountPasswordTooShort": "استخدم {min} أحرف على الأقل",
   "accountUnavailable": "الحسابات غير متاحة بعد. يمكنك التخطي واستخدام MediBela دون اتصال.",
-  "accountFailed": "حدث خطأ ما. حاول مرة أخرى."
+  "accountFailed": "حدث خطأ ما. حاول مرة أخرى.",
+  "navHome": "الرئيسية",
+  "navMedicines": "الأدوية",
+  "navStore": "المتجر",
+  "navOrders": "الطلبات",
+  "navAccount": "الحساب"
 }

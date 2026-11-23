@@ -86,5 +86,10 @@
   "accountPasswordRequired": "पासवर्ड डालें",
   "accountPasswordTooShort": "कम से कम {min} अक्षर रखें",
   "accountUnavailable": "अकाउंट अभी उपलब्ध नहीं हैं। आप इसे छोड़कर MediBela ऑफ़लाइन इस्तेमाल कर सकते हैं।",
-  "accountFailed": "कुछ गड़बड़ हो गई। फिर से कोशिश करें।"
+  "accountFailed": "कुछ गड़बड़ हो गई। फिर से कोशिश करें।",
+  "navHome": "होम",
+  "navMedicines": "दवाइयाँ",
+  "navStore": "स्टोर",
+  "navOrders": "ऑर्डर",
+  "navAccount": "खाता"
 }

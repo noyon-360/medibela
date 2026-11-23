@@ -86,5 +86,10 @@
   "accountPasswordRequired": "Saisissez un mot de passe",
   "accountPasswordTooShort": "Utilisez au moins {min} caractères",
   "accountUnavailable": "Les comptes ne sont pas encore disponibles. Vous pouvez passer et utiliser MediBela hors ligne.",
-  "accountFailed": "Une erreur s'est produite. Réessayez."
+  "accountFailed": "Une erreur s'est produite. Réessayez.",
+  "navHome": "Accueil",
+  "navMedicines": "Médicaments",
+  "navStore": "Boutique",
+  "navOrders": "Commandes",
+  "navAccount": "Compte"
 }
