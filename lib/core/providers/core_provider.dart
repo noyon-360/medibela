@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../services/permission_service.dart';
+import '../services/tts_service.dart';
+
 /// App-wide services. Plain `Provider`s (no global singletons), so tests can
 /// override them.
 
@@ -16,6 +19,21 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 final secureStorageProvider = Provider<FlutterSecureStorage>(
   (ref) => createSecureStorage(),
 );
+
+/// OS permission prompts (notifications, exact alarms, camera, microphone).
+/// Tests override it with a fake so no platform channel is needed.
+final permissionServiceProvider = Provider<PermissionService>(
+  (ref) => const PermissionService(),
+);
+
+/// On-device text-to-speech (assistant voice preview, later reminders read
+/// aloud). Stops speaking when the container is disposed. Tests override
+/// it with a fake so no platform channel is needed.
+final ttsServiceProvider = Provider<TtsService>((ref) {
+  final tts = TtsService();
+  ref.onDispose(tts.stop);
+  return tts;
+});
 
 /// The storage configuration, shared by [secureStorageProvider] and
 /// [AppInitializer] (which reads saved settings before the container exists).

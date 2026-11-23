@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:medibela/features/onboarding/repo/onboarding_repo.dart';
 
 import '../../../core/common/widgets/widgets.dart';
 import '../../../core/constants/assets_const.dart';
@@ -57,7 +58,10 @@ class WidgetGalleryScreen extends ConsumerWidget {
         title: 'Widget gallery',
         trailing: AppIconButton.filled(
           icon: AppAssets.icons.plus,
-          onSimplePressed: () => _toast(context, 'AppIconButton.filled tapped'),
+          onSimplePressed: () {
+            _toast(context, 'AppIconButton.filled tapped');
+            ref.read(onboardingRepoProvider).clear();
+          },
         ),
       ),
       // ── AppBottomNavBar ─────────────────────────────────────────────────

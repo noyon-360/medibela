@@ -13,7 +13,7 @@ import 'package:medibela/features/intro/screens/intro_screen.dart';
 import 'package:medibela/features/intro/widgets/intro_hero.dart';
 import 'package:medibela/features/language/controller/language_controller.dart';
 import 'package:medibela/features/language/models/app_language.dart';
-import 'package:medibela/features/widget_gallery/screens/widget_gallery_screen.dart';
+import 'package:medibela/features/onboarding/screens/user_type_screen.dart';
 
 void main() {
   setUp(() => FlutterSecureStorage.setMockInitialValues({}));
@@ -127,11 +127,11 @@ void main() {
       expect(find.text('Next'), findsNothing);
 
       await tester.tap(find.text('Get started'));
-      // Cupertino push; the gallery loops animations, so fixed pumps.
+      // Cupertino push; the intro loops animations, so fixed pumps.
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.byType(WidgetGalleryScreen), findsOneWidget);
+      expect(find.byType(UserTypeScreen), findsOneWidget);
       expect(find.byType(IntroScreen), findsNothing);
     });
 
@@ -148,7 +148,7 @@ void main() {
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.byType(WidgetGalleryScreen), findsOneWidget);
+      expect(find.byType(UserTypeScreen), findsOneWidget);
     });
 
     testWidgets('Reduce motion: Next jumps without a slide', (tester) async {

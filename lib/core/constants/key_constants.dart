@@ -27,6 +27,14 @@ class KeyConst {
   /// Used by `OnboardingRepo`.
   static const onboardingDone = 'onboarding_done';
 
+  /// Who the app is for: 'myself', 'caregiver' or 'child'
+  /// (onboarding "4 Who is it for"). Used by `OnboardingRepo`.
+  static const userType = 'user_type';
+
+  /// The voice assistant: 'female' (Aria) or 'male' (Rohan)
+  /// (onboarding "7 Choose assistant"). Used by `OnboardingRepo`.
+  static const assistantVoice = 'assistant_voice';
+
   /// Standard / Elder / High contrast.
   /// Reserved: not saved yet (`themeModeProvider` TODO(storage)).
   static const colourMode = 'colour_mode';
@@ -46,7 +54,13 @@ class KeyConst {
   // ===========================================================================
 
   /// Device settings: kept on logout, removed by "Delete all my data".
-  static const settings = [appLanguage, onboardingDone, colourMode];
+  static const settings = [
+    appLanguage,
+    onboardingDone,
+    userType,
+    assistantVoice,
+    colourMode,
+  ];
 
   /// The signed-in user's data: removed on logout.
   static const userData = [authToken, refreshToken];

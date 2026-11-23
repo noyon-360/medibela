@@ -31,6 +31,14 @@ void main() {
     },
   );
 
+  test('onboarding answers are device settings', () {
+    for (final key in [KeyConst.userType, KeyConst.assistantVoice]) {
+      expect(KeyConst.settings, contains(key));
+      expect(KeyConst.userData, isNot(contains(key)));
+      expect(KeyConst.all, contains(key));
+    }
+  });
+
   test('tokens are removed on logout', () {
     expect(
       KeyConst.userData,

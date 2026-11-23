@@ -261,6 +261,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Caregiver'**
   String get introArtCaregiver;
+
+  /// Who is it for (onboarding) title.
+  ///
+  /// In en, this message translates to:
+  /// **'Who will use MediBela?'**
+  String get whoTitle;
+
+  /// Who is it for: text under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'We tune reminders and text size to fit.'**
+  String get whoSubtitle;
+
+  /// Who is it for: card 1 title.
+  ///
+  /// In en, this message translates to:
+  /// **'For myself'**
+  String get whoMyselfTitle;
+
+  /// Who is it for: card 1 text.
+  ///
+  /// In en, this message translates to:
+  /// **'Track my own medicines and records'**
+  String get whoMyselfBody;
+
+  /// Who is it for: card 2 title (the user looks after another adult).
+  ///
+  /// In en, this message translates to:
+  /// **'For someone I care for'**
+  String get whoCaregiverTitle;
+
+  /// Who is it for: card 2 text.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage a parent, partner or relative'**
+  String get whoCaregiverBody;
+
+  /// Who is it for: card 3 title.
+  ///
+  /// In en, this message translates to:
+  /// **'For my child'**
+  String get whoChildTitle;
+
+  /// Who is it for: card 3 text. The app never calculates doses; doses come from a clinician.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple dosing with a parent-controlled view'**
+  String get whoChildBody;
+
+  /// Permissions (onboarding) title.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow what reminders need'**
+  String get permissionsTitle;
+
+  /// Permissions: text under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'You stay in control. Change any of these later in Settings.'**
+  String get permissionsSubtitle;
+
+  /// Permissions: row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get permissionNotificationsTitle;
+
+  /// Permissions: Notifications row text.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts when a dose is due'**
+  String get permissionNotificationsBody;
+
+  /// Permissions: row title (Android only).
+  ///
+  /// In en, this message translates to:
+  /// **'Exact alarms'**
+  String get permissionExactAlarmsTitle;
+
+  /// Permissions: Exact alarms row text.
+  ///
+  /// In en, this message translates to:
+  /// **'So reminders ring on time'**
+  String get permissionExactAlarmsBody;
+
+  /// Permissions: row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get permissionCameraTitle;
+
+  /// Permissions: Camera row text.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan medicine packs'**
+  String get permissionCameraBody;
+
+  /// Permissions: row title.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get permissionMicrophoneTitle;
+
+  /// Permissions: Microphone row text.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to your assistant'**
+  String get permissionMicrophoneBody;
+
+  /// Permissions: dialog title when a change must be made in the phone's Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Change this in Settings'**
+  String get permissionsSettingsTitle;
+
+  /// Permissions: dialog text when turning a switch on but the phone won't show its prompt again.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone won\'t ask again. To allow this, open Settings and turn it on for MediBela.'**
+  String get permissionsAllowInSettings;
+
+  /// Permissions: dialog text when turning a switch off (apps can't take a permission back).
+  ///
+  /// In en, this message translates to:
+  /// **'To turn this off, open Settings and change it for MediBela.'**
+  String get permissionsTurnOffInSettings;
+
+  /// Permissions: dialog button that opens the phone's Settings for MediBela.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get permissionsOpenSettings;
+
+  /// Generic Cancel button.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelButton;
+
+  /// Safety note (onboarding) title.
+  ///
+  /// In en, this message translates to:
+  /// **'A helper, not a doctor'**
+  String get safetyTitle;
+
+  /// Safety note: mandatory safety text. Keep the meaning exact: no medical advice, no diagnosis, follow your doctor or pharmacist.
+  ///
+  /// In en, this message translates to:
+  /// **'MediBela reminds you and keeps your records. It does not give medical advice or diagnose. Always follow your doctor or pharmacist.'**
+  String get safetyBody;
+
+  /// Safety note: privacy point 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays on your phone by default'**
+  String get safetyLocalData;
+
+  /// Safety note: privacy point 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Works without internet'**
+  String get safetyOffline;
+
+  /// Safety note: privacy point 3.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose who can see your records'**
+  String get safetySharing;
+
+  /// Safety note: main button.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get safetyUnderstand;
+
+  /// Choose assistant (onboarding) title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your voice assistant'**
+  String get assistantTitle;
+
+  /// Choose assistant: text under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'It reads reminders aloud and answers questions about your schedule.'**
+  String get assistantSubtitle;
+
+  /// Choose assistant: name of the female voice. A name; transliterate, don't translate.
+  ///
+  /// In en, this message translates to:
+  /// **'Aria'**
+  String get assistantAriaName;
+
+  /// Choose assistant: Aria's description.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm female voice'**
+  String get assistantAriaVoice;
+
+  /// Choose assistant: name of the male voice. A name; transliterate, don't translate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rohan'**
+  String get assistantRohanName;
+
+  /// Choose assistant: Rohan's description.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm male voice'**
+  String get assistantRohanVoice;
+
+  /// Choose assistant: small button that plays a voice sample.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get assistantPreview;
+
+  /// Choose assistant: screen-reader label of the Preview button.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview {name}\'s voice'**
+  String assistantPreviewLabel(String name);
+
+  /// Choose assistant: sentence the voice says when Preview is tapped (spoken, not shown). A reminder only, no medical advice. Keep the time as digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, I\'m {name}. It\'s 8 AM: time for your morning medicine.'**
+  String assistantPreviewSample(String name);
+
+  /// Choose assistant: mandatory safety footnote.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant never gives medical advice.'**
+  String get assistantNoAdvice;
+
+  /// Account (last onboarding step) title.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your records safely'**
+  String get accountTitle;
+
+  /// Account: text under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to back up and share with family, or skip and stay offline.'**
+  String get accountSubtitle;
+
+  /// Account: placeholder of the first field.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone number'**
+  String get accountIdentifierHint;
+
+  /// Account: placeholder of the password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get accountPasswordHint;
+
+  /// Account: button that creates the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get accountCreate;
+
+  /// Account: divider text above the Google / Apple buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'or continue with'**
+  String get accountOrContinueWith;
+
+  /// Account: sign-in button. Brand name, keep in Latin script.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get accountGoogle;
+
+  /// Account: sign-in button. Brand name, keep in Latin script.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple'**
+  String get accountApple;
+
+  /// Account: bottom button. Finishes onboarding without an account.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip, use offline'**
+  String get accountSkip;
+
+  /// Account: error when the first field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email or phone number'**
+  String get accountIdentifierRequired;
+
+  /// Account: error when the first field is not an email or phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email or phone number'**
+  String get accountIdentifierInvalid;
+
+  /// Account: error when the password is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a password'**
+  String get accountPasswordRequired;
+
+  /// Account: error when the password is too short.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {min} characters'**
+  String accountPasswordTooShort(int min);
+
+  /// Account: message while sign-up is not available yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts aren\'t available yet. You can skip and use MediBela offline.'**
+  String get accountUnavailable;
+
+  /// Account: generic error when sign-up fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get accountFailed;
 }
 
 class _AppLocalizationsDelegate

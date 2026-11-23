@@ -7,7 +7,7 @@ import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/l10n.dart';
 import '../../../core/utils/navigation.dart';
-import '../../widget_gallery/screens/widget_gallery_screen.dart';
+import '../../onboarding/screens/user_type_screen.dart';
 import '../controller/intro_controller.dart';
 import '../models/intro_page.dart';
 import '../widgets/intro_art.dart';
@@ -139,13 +139,11 @@ class _IntroScreenState extends ConsumerState<IntroScreen>
     }
   }
 
-  /// Skip and Get started both end the intro (nothing to go back to).
-  ///
-  /// TODO(routes): open "4 Who is it for" (29:318) when it's built; the
-  /// widget gallery stands in until then.
+  /// Skip and Get started both end the intro and open "4 Who is it for"
+  /// (replaces the intro: nothing to go back to).
   /// Not the end of onboarding: `OnboardingRepo.markDone` is called on the
   /// last step ("8 Account"), so a restart before that reopens the Language screen.
-  void _finish() => AppNav.off<void>(const WidgetGalleryScreen());
+  void _finish() => AppNav.off<void>(const UserTypeScreen());
 }
 
 /// One page: animated picture card, title, body, dots. Scrolls when the text is

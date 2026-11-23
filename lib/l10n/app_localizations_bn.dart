@@ -91,4 +91,181 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get introArtCaregiver => 'যত্নকারী';
+
+  @override
+  String get whoTitle => 'কে MediBela ব্যবহার করবেন?';
+
+  @override
+  String get whoSubtitle =>
+      'আমরা সেই অনুযায়ী রিমাইন্ডার আর লেখার আকার ঠিক করে দেব।';
+
+  @override
+  String get whoMyselfTitle => 'নিজের জন্য';
+
+  @override
+  String get whoMyselfBody => 'আমার নিজের ওষুধ ও রেকর্ড রাখব';
+
+  @override
+  String get whoCaregiverTitle => 'যার দেখাশোনা করি তার জন্য';
+
+  @override
+  String get whoCaregiverBody => 'বাবা-মা, সঙ্গী বা আত্মীয়ের জন্য';
+
+  @override
+  String get whoChildTitle => 'আমার সন্তানের জন্য';
+
+  @override
+  String get whoChildBody => 'সহজ ডোজ, অভিভাবকের নিয়ন্ত্রণে';
+
+  @override
+  String get permissionsTitle => 'রিমাইন্ডারের যা দরকার, তা চালু করুন';
+
+  @override
+  String get permissionsSubtitle =>
+      'নিয়ন্ত্রণ আপনার হাতেই। পরে সেটিংসে যেকোনোটি বদলাতে পারবেন।';
+
+  @override
+  String get permissionNotificationsTitle => 'নোটিফিকেশন';
+
+  @override
+  String get permissionNotificationsBody => 'ডোজের সময় হলে জানাবে';
+
+  @override
+  String get permissionExactAlarmsTitle => 'নির্দিষ্ট সময়ের অ্যালার্ম';
+
+  @override
+  String get permissionExactAlarmsBody => 'যাতে রিমাইন্ডার ঠিক সময়ে বাজে';
+
+  @override
+  String get permissionCameraTitle => 'ক্যামেরা';
+
+  @override
+  String get permissionCameraBody => 'ওষুধের প্যাকেট স্ক্যান করতে';
+
+  @override
+  String get permissionMicrophoneTitle => 'মাইক্রোফোন';
+
+  @override
+  String get permissionMicrophoneBody => 'অ্যাসিস্ট্যান্টের সাথে কথা বলতে';
+
+  @override
+  String get permissionsSettingsTitle => 'সেটিংসে পরিবর্তন করুন';
+
+  @override
+  String get permissionsAllowInSettings =>
+      'ফোন আর জিজ্ঞাসা করবে না। এটি চালু করতে সেটিংস খুলে MediBela-র জন্য চালু করুন।';
+
+  @override
+  String get permissionsTurnOffInSettings =>
+      'এটি বন্ধ করতে সেটিংস খুলে MediBela-র জন্য পরিবর্তন করুন।';
+
+  @override
+  String get permissionsOpenSettings => 'সেটিংস খুলুন';
+
+  @override
+  String get cancelButton => 'বাতিল';
+
+  @override
+  String get safetyTitle => 'সহায়ক, ডাক্তার নয়';
+
+  @override
+  String get safetyBody =>
+      'MediBela আপনাকে মনে করিয়ে দেয় এবং আপনার রেকর্ড রাখে। এটি কোনো চিকিৎসা পরামর্শ দেয় না বা রোগ নির্ণয় করে না। সবসময় আপনার ডাক্তার বা ফার্মাসিস্টের কথা মেনে চলুন।';
+
+  @override
+  String get safetyLocalData => 'ডিফল্টভাবে আপনার তথ্য আপনার ফোনেই থাকে';
+
+  @override
+  String get safetyOffline => 'ইন্টারনেট ছাড়াই চলে';
+
+  @override
+  String get safetySharing => 'কে আপনার রেকর্ড দেখবে, তা আপনিই ঠিক করেন';
+
+  @override
+  String get safetyUnderstand => 'আমি বুঝেছি';
+
+  @override
+  String get assistantTitle => 'আপনার ভয়েস অ্যাসিস্ট্যান্ট বেছে নিন';
+
+  @override
+  String get assistantSubtitle =>
+      'এটি রিমাইন্ডার পড়ে শোনায় এবং আপনার সময়সূচি নিয়ে প্রশ্নের উত্তর দেয়।';
+
+  @override
+  String get assistantAriaName => 'আরিয়া';
+
+  @override
+  String get assistantAriaVoice => 'শান্ত নারী কণ্ঠ';
+
+  @override
+  String get assistantRohanName => 'রোহান';
+
+  @override
+  String get assistantRohanVoice => 'উষ্ণ পুরুষ কণ্ঠ';
+
+  @override
+  String get assistantPreview => 'শুনুন';
+
+  @override
+  String assistantPreviewLabel(String name) {
+    return '$name-এর কণ্ঠ শুনুন';
+  }
+
+  @override
+  String assistantPreviewSample(String name) {
+    return 'হ্যালো, আমি $name। এখন সকাল 8টা, আপনার সকালের ওষুধের সময় হয়েছে।';
+  }
+
+  @override
+  String get assistantNoAdvice =>
+      'অ্যাসিস্ট্যান্ট কখনো চিকিৎসা পরামর্শ দেয় না।';
+
+  @override
+  String get accountTitle => 'আপনার রেকর্ড নিরাপদে রাখুন';
+
+  @override
+  String get accountSubtitle =>
+      'ব্যাকআপ ও পরিবারের সাথে শেয়ার করতে একটি অ্যাকাউন্ট খুলুন, অথবা এড়িয়ে গিয়ে অফলাইনে থাকুন।';
+
+  @override
+  String get accountIdentifierHint => 'ইমেইল বা ফোন নম্বর';
+
+  @override
+  String get accountPasswordHint => 'পাসওয়ার্ড';
+
+  @override
+  String get accountCreate => 'অ্যাকাউন্ট খুলুন';
+
+  @override
+  String get accountOrContinueWith => 'অথবা এর মাধ্যমে চালিয়ে যান';
+
+  @override
+  String get accountGoogle => 'Google';
+
+  @override
+  String get accountApple => 'Apple';
+
+  @override
+  String get accountSkip => 'এড়িয়ে যান, অফলাইনে ব্যবহার করুন';
+
+  @override
+  String get accountIdentifierRequired => 'আপনার ইমেইল বা ফোন নম্বর লিখুন';
+
+  @override
+  String get accountIdentifierInvalid => 'সঠিক ইমেইল বা ফোন নম্বর লিখুন';
+
+  @override
+  String get accountPasswordRequired => 'একটি পাসওয়ার্ড লিখুন';
+
+  @override
+  String accountPasswordTooShort(int min) {
+    return 'কমপক্ষে $minটি অক্ষর দিন';
+  }
+
+  @override
+  String get accountUnavailable =>
+      'অ্যাকাউন্ট এখনো চালু হয়নি। আপনি এড়িয়ে গিয়ে অফলাইনে MediBela ব্যবহার করতে পারেন।';
+
+  @override
+  String get accountFailed => 'কিছু একটা ভুল হয়েছে। আবার চেষ্টা করুন।';
 }

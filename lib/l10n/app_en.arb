@@ -114,5 +114,236 @@
   "introArtCaregiver": "Caregiver",
   "@introArtCaregiver": {
     "description": "Intro page 3 animation: label under the caregiver's circle."
+  },
+  "whoTitle": "Who will use MediBela?",
+  "@whoTitle": {
+    "description": "Who is it for (onboarding) title."
+  },
+  "whoSubtitle": "We tune reminders and text size to fit.",
+  "@whoSubtitle": {
+    "description": "Who is it for: text under the title."
+  },
+  "whoMyselfTitle": "For myself",
+  "@whoMyselfTitle": {
+    "description": "Who is it for: card 1 title."
+  },
+  "whoMyselfBody": "Track my own medicines and records",
+  "@whoMyselfBody": {
+    "description": "Who is it for: card 1 text."
+  },
+  "whoCaregiverTitle": "For someone I care for",
+  "@whoCaregiverTitle": {
+    "description": "Who is it for: card 2 title (the user looks after another adult)."
+  },
+  "whoCaregiverBody": "Manage a parent, partner or relative",
+  "@whoCaregiverBody": {
+    "description": "Who is it for: card 2 text."
+  },
+  "whoChildTitle": "For my child",
+  "@whoChildTitle": {
+    "description": "Who is it for: card 3 title."
+  },
+  "whoChildBody": "Simple dosing with a parent-controlled view",
+  "@whoChildBody": {
+    "description": "Who is it for: card 3 text. The app never calculates doses; doses come from a clinician."
+  },
+  "permissionsTitle": "Allow what reminders need",
+  "@permissionsTitle": {
+    "description": "Permissions (onboarding) title."
+  },
+  "permissionsSubtitle": "You stay in control. Change any of these later in Settings.",
+  "@permissionsSubtitle": {
+    "description": "Permissions: text under the title."
+  },
+  "permissionNotificationsTitle": "Notifications",
+  "@permissionNotificationsTitle": {
+    "description": "Permissions: row title."
+  },
+  "permissionNotificationsBody": "Alerts when a dose is due",
+  "@permissionNotificationsBody": {
+    "description": "Permissions: Notifications row text."
+  },
+  "permissionExactAlarmsTitle": "Exact alarms",
+  "@permissionExactAlarmsTitle": {
+    "description": "Permissions: row title (Android only)."
+  },
+  "permissionExactAlarmsBody": "So reminders ring on time",
+  "@permissionExactAlarmsBody": {
+    "description": "Permissions: Exact alarms row text."
+  },
+  "permissionCameraTitle": "Camera",
+  "@permissionCameraTitle": {
+    "description": "Permissions: row title."
+  },
+  "permissionCameraBody": "Scan medicine packs",
+  "@permissionCameraBody": {
+    "description": "Permissions: Camera row text."
+  },
+  "permissionMicrophoneTitle": "Microphone",
+  "@permissionMicrophoneTitle": {
+    "description": "Permissions: row title."
+  },
+  "permissionMicrophoneBody": "Talk to your assistant",
+  "@permissionMicrophoneBody": {
+    "description": "Permissions: Microphone row text."
+  },
+  "permissionsSettingsTitle": "Change this in Settings",
+  "@permissionsSettingsTitle": {
+    "description": "Permissions: dialog title when a change must be made in the phone's Settings."
+  },
+  "permissionsAllowInSettings": "Your phone won't ask again. To allow this, open Settings and turn it on for MediBela.",
+  "@permissionsAllowInSettings": {
+    "description": "Permissions: dialog text when turning a switch on but the phone won't show its prompt again."
+  },
+  "permissionsTurnOffInSettings": "To turn this off, open Settings and change it for MediBela.",
+  "@permissionsTurnOffInSettings": {
+    "description": "Permissions: dialog text when turning a switch off (apps can't take a permission back)."
+  },
+  "permissionsOpenSettings": "Open Settings",
+  "@permissionsOpenSettings": {
+    "description": "Permissions: dialog button that opens the phone's Settings for MediBela."
+  },
+  "cancelButton": "Cancel",
+  "@cancelButton": {
+    "description": "Generic Cancel button."
+  },
+  "safetyTitle": "A helper, not a doctor",
+  "@safetyTitle": {
+    "description": "Safety note (onboarding) title."
+  },
+  "safetyBody": "MediBela reminds you and keeps your records. It does not give medical advice or diagnose. Always follow your doctor or pharmacist.",
+  "@safetyBody": {
+    "description": "Safety note: mandatory safety text. Keep the meaning exact: no medical advice, no diagnosis, follow your doctor or pharmacist."
+  },
+  "safetyLocalData": "Your data stays on your phone by default",
+  "@safetyLocalData": {
+    "description": "Safety note: privacy point 1."
+  },
+  "safetyOffline": "Works without internet",
+  "@safetyOffline": {
+    "description": "Safety note: privacy point 2."
+  },
+  "safetySharing": "You choose who can see your records",
+  "@safetySharing": {
+    "description": "Safety note: privacy point 3."
+  },
+  "safetyUnderstand": "I understand",
+  "@safetyUnderstand": {
+    "description": "Safety note: main button."
+  },
+  "assistantTitle": "Pick your voice assistant",
+  "@assistantTitle": {
+    "description": "Choose assistant (onboarding) title."
+  },
+  "assistantSubtitle": "It reads reminders aloud and answers questions about your schedule.",
+  "@assistantSubtitle": {
+    "description": "Choose assistant: text under the title."
+  },
+  "assistantAriaName": "Aria",
+  "@assistantAriaName": {
+    "description": "Choose assistant: name of the female voice. A name; transliterate, don't translate."
+  },
+  "assistantAriaVoice": "Calm female voice",
+  "@assistantAriaVoice": {
+    "description": "Choose assistant: Aria's description."
+  },
+  "assistantRohanName": "Rohan",
+  "@assistantRohanName": {
+    "description": "Choose assistant: name of the male voice. A name; transliterate, don't translate."
+  },
+  "assistantRohanVoice": "Warm male voice",
+  "@assistantRohanVoice": {
+    "description": "Choose assistant: Rohan's description."
+  },
+  "assistantPreview": "Preview",
+  "@assistantPreview": {
+    "description": "Choose assistant: small button that plays a voice sample."
+  },
+  "assistantPreviewLabel": "Preview {name}'s voice",
+  "@assistantPreviewLabel": {
+    "description": "Choose assistant: screen-reader label of the Preview button.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantPreviewSample": "Hi, I'm {name}. It's 8 AM: time for your morning medicine.",
+  "@assistantPreviewSample": {
+    "description": "Choose assistant: sentence the voice says when Preview is tapped (spoken, not shown). A reminder only, no medical advice. Keep the time as digits.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantNoAdvice": "The assistant never gives medical advice.",
+  "@assistantNoAdvice": {
+    "description": "Choose assistant: mandatory safety footnote."
+  },
+  "accountTitle": "Save your records safely",
+  "@accountTitle": {
+    "description": "Account (last onboarding step) title."
+  },
+  "accountSubtitle": "Create an account to back up and share with family, or skip and stay offline.",
+  "@accountSubtitle": {
+    "description": "Account: text under the title."
+  },
+  "accountIdentifierHint": "Email or phone number",
+  "@accountIdentifierHint": {
+    "description": "Account: placeholder of the first field."
+  },
+  "accountPasswordHint": "Password",
+  "@accountPasswordHint": {
+    "description": "Account: placeholder of the password field."
+  },
+  "accountCreate": "Create account",
+  "@accountCreate": {
+    "description": "Account: button that creates the account."
+  },
+  "accountOrContinueWith": "or continue with",
+  "@accountOrContinueWith": {
+    "description": "Account: divider text above the Google / Apple buttons."
+  },
+  "accountGoogle": "Google",
+  "@accountGoogle": {
+    "description": "Account: sign-in button. Brand name, keep in Latin script."
+  },
+  "accountApple": "Apple",
+  "@accountApple": {
+    "description": "Account: sign-in button. Brand name, keep in Latin script."
+  },
+  "accountSkip": "Skip, use offline",
+  "@accountSkip": {
+    "description": "Account: bottom button. Finishes onboarding without an account."
+  },
+  "accountIdentifierRequired": "Enter your email or phone number",
+  "@accountIdentifierRequired": {
+    "description": "Account: error when the first field is empty."
+  },
+  "accountIdentifierInvalid": "Enter a valid email or phone number",
+  "@accountIdentifierInvalid": {
+    "description": "Account: error when the first field is not an email or phone number."
+  },
+  "accountPasswordRequired": "Enter a password",
+  "@accountPasswordRequired": {
+    "description": "Account: error when the password is empty."
+  },
+  "accountPasswordTooShort": "Use at least {min} characters",
+  "@accountPasswordTooShort": {
+    "description": "Account: error when the password is too short.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "accountUnavailable": "Accounts aren't available yet. You can skip and use MediBela offline.",
+  "@accountUnavailable": {
+    "description": "Account: message while sign-up is not available yet."
+  },
+  "accountFailed": "Something went wrong. Please try again.",
+  "@accountFailed": {
+    "description": "Account: generic error when sign-up fails."
   }
 }

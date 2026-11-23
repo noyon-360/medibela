@@ -92,4 +92,185 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get introArtCaregiver => 'Aidant';
+
+  @override
+  String get whoTitle => 'Qui va utiliser MediBela ?';
+
+  @override
+  String get whoSubtitle => 'Nous adaptons les rappels et la taille du texte.';
+
+  @override
+  String get whoMyselfTitle => 'Pour moi';
+
+  @override
+  String get whoMyselfBody => 'Suivre mes propres médicaments et dossiers';
+
+  @override
+  String get whoCaregiverTitle => 'Pour un proche que j\'aide';
+
+  @override
+  String get whoCaregiverBody => 'Gérer un parent, un conjoint ou un proche';
+
+  @override
+  String get whoChildTitle => 'Pour mon enfant';
+
+  @override
+  String get whoChildBody =>
+      'Des prises simples, avec un affichage contrôlé par les parents';
+
+  @override
+  String get permissionsTitle => 'Autorisez ce dont les rappels ont besoin';
+
+  @override
+  String get permissionsSubtitle =>
+      'Vous gardez le contrôle. Modifiez-les plus tard dans les Réglages.';
+
+  @override
+  String get permissionNotificationsTitle => 'Notifications';
+
+  @override
+  String get permissionNotificationsBody => 'Alertes quand une prise est due';
+
+  @override
+  String get permissionExactAlarmsTitle => 'Alarmes exactes';
+
+  @override
+  String get permissionExactAlarmsBody =>
+      'Pour que les rappels sonnent à l\'heure';
+
+  @override
+  String get permissionCameraTitle => 'Appareil photo';
+
+  @override
+  String get permissionCameraBody => 'Scanner les boîtes de médicaments';
+
+  @override
+  String get permissionMicrophoneTitle => 'Microphone';
+
+  @override
+  String get permissionMicrophoneBody => 'Parlez à votre assistant';
+
+  @override
+  String get permissionsSettingsTitle => 'Modifier dans les Réglages';
+
+  @override
+  String get permissionsAllowInSettings =>
+      'Votre téléphone ne demandera plus. Pour l\'autoriser, ouvrez les Réglages et activez-le pour MediBela.';
+
+  @override
+  String get permissionsTurnOffInSettings =>
+      'Pour le désactiver, ouvrez les Réglages et modifiez-le pour MediBela.';
+
+  @override
+  String get permissionsOpenSettings => 'Ouvrir les Réglages';
+
+  @override
+  String get cancelButton => 'Annuler';
+
+  @override
+  String get safetyTitle => 'Un assistant, pas un médecin';
+
+  @override
+  String get safetyBody =>
+      'MediBela vous rappelle vos prises et garde vos dossiers. Il ne donne pas d\'avis médical et ne pose pas de diagnostic. Suivez toujours votre médecin ou votre pharmacien.';
+
+  @override
+  String get safetyLocalData =>
+      'Par défaut, vos données restent sur votre téléphone';
+
+  @override
+  String get safetyOffline => 'Fonctionne sans internet';
+
+  @override
+  String get safetySharing => 'Vous choisissez qui peut voir vos dossiers';
+
+  @override
+  String get safetyUnderstand => 'J\'ai compris';
+
+  @override
+  String get assistantTitle => 'Choisissez votre assistant vocal';
+
+  @override
+  String get assistantSubtitle =>
+      'Il lit les rappels à voix haute et répond aux questions sur votre planning.';
+
+  @override
+  String get assistantAriaName => 'Aria';
+
+  @override
+  String get assistantAriaVoice => 'Voix féminine calme';
+
+  @override
+  String get assistantRohanName => 'Rohan';
+
+  @override
+  String get assistantRohanVoice => 'Voix masculine chaleureuse';
+
+  @override
+  String get assistantPreview => 'Écouter';
+
+  @override
+  String assistantPreviewLabel(String name) {
+    return 'Écouter la voix de $name';
+  }
+
+  @override
+  String assistantPreviewSample(String name) {
+    return 'Bonjour, je suis $name. Il est 8 h : c\'est l\'heure de votre médicament du matin.';
+  }
+
+  @override
+  String get assistantNoAdvice =>
+      'L\'assistant ne donne jamais d\'avis médical.';
+
+  @override
+  String get accountTitle => 'Sauvegardez vos dossiers en sécurité';
+
+  @override
+  String get accountSubtitle =>
+      'Créez un compte pour sauvegarder et partager avec vos proches, ou passez et restez hors ligne.';
+
+  @override
+  String get accountIdentifierHint => 'E-mail ou numéro de téléphone';
+
+  @override
+  String get accountPasswordHint => 'Mot de passe';
+
+  @override
+  String get accountCreate => 'Créer un compte';
+
+  @override
+  String get accountOrContinueWith => 'ou continuer avec';
+
+  @override
+  String get accountGoogle => 'Google';
+
+  @override
+  String get accountApple => 'Apple';
+
+  @override
+  String get accountSkip => 'Passer, utiliser hors ligne';
+
+  @override
+  String get accountIdentifierRequired =>
+      'Saisissez votre e-mail ou numéro de téléphone';
+
+  @override
+  String get accountIdentifierInvalid =>
+      'Saisissez un e-mail ou un numéro de téléphone valide';
+
+  @override
+  String get accountPasswordRequired => 'Saisissez un mot de passe';
+
+  @override
+  String accountPasswordTooShort(int min) {
+    return 'Utilisez au moins $min caractères';
+  }
+
+  @override
+  String get accountUnavailable =>
+      'Les comptes ne sont pas encore disponibles. Vous pouvez passer et utiliser MediBela hors ligne.';
+
+  @override
+  String get accountFailed => 'Une erreur s\'est produite. Réessayez.';
 }

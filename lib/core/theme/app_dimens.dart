@@ -89,6 +89,36 @@ class AppSizes {
   static const double pageDotActiveWidth = 24;
   static const double pageDotSize = 8;
   static const double pageDotGap = 6;
+
+  // Onboarding 4–8 (Figma 29:318, 29:367, 29:438, 29:484, 29:546).
+
+  /// Who is it for: card at least 100 tall (padding 16), 52 icon square
+  /// (radius 16) with a 24 icon, 14 gap to the text.
+  static const double choiceCardMinHeight = 100;
+  static const double choiceIconBox = 52;
+  static const double choiceIcon = 24;
+  static const double choiceGap = 14;
+
+  /// Safety note: 96 badge (radius 32) with a 44 shield; 22 icons in the
+  /// privacy card. The body text is inset 6 more than the margins (350 wide).
+  static const double safetyBadge = 96;
+  static const double safetyBadgeRadius = 32;
+  static const double safetyBadgeIcon = 44;
+  static const double safetyPointIcon = 22;
+  static const double safetyBodyInset = 6;
+
+  /// Choose assistant: 84 orb, 10 gaps inside the card (padding 20),
+  /// Preview pill (padding 12 / 6, 16 icon, 6 gap), 18 info icon.
+  static const double assistantOrb = 84;
+  static const double assistantCardGap = 10;
+  static const double assistantCardPadding = 20;
+  static const double previewPillPadH = 12;
+  static const double previewPillPadV = 6;
+  static const double previewPillHeight = 32;
+  static const double previewIcon = 16;
+  static const double previewIconGap = 6;
+  static const double noteIcon = 18;
+  static const double noteIconGap = 10;
 }
 
 extension AppModeContext on BuildContext {
