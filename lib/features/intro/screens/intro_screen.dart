@@ -8,6 +8,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/l10n.dart';
 import '../../../core/utils/navigation.dart';
 import '../../onboarding/screens/user_type_screen.dart';
+import '../../widget_gallery/screens/widget_gallery_screen.dart';
 import '../controller/intro_controller.dart';
 import '../models/intro_page.dart';
 import '../widgets/intro_art.dart';
@@ -20,9 +21,16 @@ import '../widgets/intro_hero.dart';
 /// title + body → page dots → fixed bottom bar with Next / Get started.
 /// Swipe or tap Next to move; RTL swipes and dots mirror on their own.
 ///
-/// State: [introProvider] (autoDispose) holds the settled page; only the
-/// bottom bar watches it (label Next → Get started). Each page draws its
-/// own dots, as in Figma, so the pages themselves never rebuild.
+/// [mode]: [IntroMode.onboarding] shows every page and then opens
+/// "4 Who is it for"; [IntroMode.update] (from the splash, onboarding
+/// already finished) shows only the new / changed pages and then opens
+/// Home. Same labels in both modes.
+///
+/// State: [introProvider] (autoDispose, family on [mode]) holds the pages
+/// shown and the settled one; only the bottom bar watches it (label Next →
+/// Get started). Each page draws its own dots, as in Figma, so the pages
+/// themselves never rebuild. The controller saves every settled page as
+/// seen; Skip and Get started save them all.
 ///
 /// Picture animations (Figma 112:168): one repeating [AnimationController]
 /// per page, one loop = [IntroPage.artLoop]. `IntroArt` turns the loop into
@@ -37,7 +45,9 @@ import '../widgets/intro_hero.dart';
 /// `ConsumerStatefulWidget` only to own the [PageController] and the
 /// animation controllers (no setState).
 class IntroScreen extends ConsumerStatefulWidget {
-  const IntroScreen({super.key});
+  const IntroScreen({super.key, this.mode = IntroMode.onboarding});
+
+  final IntroMode mode;
 
   @override
   ConsumerState<IntroScreen> createState() => _IntroScreenState();
@@ -54,13 +64,15 @@ class _IntroScreenState extends ConsumerState<IntroScreen>
 
   static const _slide = Duration(milliseconds: 300);
 
+  late final _provider = introProvider(widget.mode);
+
   @override
   void initState() {
     super.initState();
     // Page 1 plays as the screen opens (after the first frame, once the
     // MediaQuery for Reduce motion can be read).
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _playArt(ref.read(introProvider));
+      if (mounted) _playArt(ref.read(_provider).current);
     });
   }
 
@@ -89,7 +101,9 @@ class _IntroScreenState extends ConsumerState<IntroScreen>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final reduceMotion = context.reduceMotion;
-    ref.listen(introProvider, (_, page) => _playArt(page));
+    ref.listen(_provider.select((s) => s.current), (_, p) => _playArt(p));
+    // Fixed for the screen's life; watched only because build can't read.
+    final pages = ref.watch(_provider.select((s) => s.pages));
 
     return AppScaffold(
       // Pages run edge to edge so a swipe isn't clipped at the margins;
@@ -110,28 +124,35 @@ class _IntroScreenState extends ConsumerState<IntroScreen>
       ),
       bottomBar: Consumer(
         builder: (context, ref, _) {
-          final page = ref.watch(introProvider);
+          final isLast = ref.watch(_provider.select((s) => s.isLast));
           return BottomActionBar(
-            label: page.isLast ? l10n.introGetStarted : l10n.introNext,
-            onSimplePressed: () => _next(page),
+            label: isLast ? l10n.introGetStarted : l10n.introNext,
+            onSimplePressed: _next,
           );
         },
       ),
       body: PageView(
         controller: _pages,
         allowImplicitScrolling: true,
-        onPageChanged: (i) => ref.read(introProvider.notifier).setPage(i),
+        onPageChanged: (i) => ref.read(_provider.notifier).setPage(i),
         children: [
-          for (final p in IntroPage.values)
-            _IntroPageView(page: p, art: _art[p]!, still: reduceMotion),
+          for (final (i, p) in pages.indexed)
+            _IntroPageView(
+              page: p,
+              position: i,
+              count: pages.length,
+              art: _art[p]!,
+              still: reduceMotion,
+            ),
         ],
       ),
     );
   }
 
-  void _next(IntroPage current) {
-    if (current.isLast) return _finish();
-    final target = current.index + 1;
+  void _next() {
+    final state = ref.read(_provider);
+    if (state.isLast) return _finish();
+    final target = state.index + 1;
     if (context.reduceMotion) {
       _pages.jumpToPage(target);
     } else {
@@ -139,11 +160,21 @@ class _IntroScreenState extends ConsumerState<IntroScreen>
     }
   }
 
-  /// Skip and Get started both end the intro and open "4 Who is it for"
-  /// (replaces the intro: nothing to go back to).
-  /// Not the end of onboarding: `OnboardingRepo.markDone` is called on the
-  /// last step ("8 Account"), so a restart before that reopens the Language screen.
-  void _finish() => AppNav.off<void>(const UserTypeScreen());
+  /// Skip and Get started both end the intro: every page shown counts as
+  /// seen, then the intro is replaced (nothing to go back to).
+  /// - Onboarding: "4 Who is it for". Not the end of onboarding:
+  ///   `OnboardingRepo.markDone` is called on the last step ("8 Account"),
+  ///   so a restart before that reopens the Language screen.
+  /// - Update: Home.
+  void _finish() {
+    ref.read(_provider.notifier).finish();
+    // TODO(routes): Home doesn't exist yet; it opens the widget gallery.
+    final Widget next = switch (widget.mode) {
+      IntroMode.onboarding => const UserTypeScreen(),
+      IntroMode.update => const WidgetGalleryScreen(),
+    };
+    AppNav.off<void>(next);
+  }
 }
 
 /// One page: animated picture card, title, body, dots. Scrolls when the text is
@@ -151,11 +182,18 @@ class _IntroScreenState extends ConsumerState<IntroScreen>
 class _IntroPageView extends StatelessWidget {
   const _IntroPageView({
     required this.page,
+    required this.position,
+    required this.count,
     required this.art,
     required this.still,
   });
 
   final IntroPage page;
+
+  /// Where this page is in the carousel (0-based) and how many pages it
+  /// has, for the dots (update mode may show only some pages).
+  final int position;
+  final int count;
 
   /// The page's looping picture animation (0 → 1 = one loop).
   final Animation<double> art;
@@ -204,12 +242,9 @@ class _IntroPageView extends StatelessWidget {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: AppPageDots(
-              count: IntroPage.values.length,
-              index: page.index,
-              semanticsLabel: l10n.introPageLabel(
-                page.index + 1,
-                IntroPage.values.length,
-              ),
+              count: count,
+              index: position,
+              semanticsLabel: l10n.introPageLabel(position + 1, count),
             ),
           ),
         ],

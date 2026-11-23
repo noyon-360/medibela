@@ -35,6 +35,12 @@ class KeyConst {
   /// (onboarding "7 Choose assistant"). Used by `OnboardingRepo`.
   static const assistantVoice = 'assistant_voice';
 
+  /// The intro pages the user has seen: JSON `{"<page id>": <version>}`,
+  /// e.g. `{"reminders":1,"scan":2}`. Only page ids and numbers. A new or
+  /// changed page (`IntroPage.version`) shows again after an update.
+  /// Used by `IntroRepo`.
+  static const introSeen = 'intro_seen';
+
   /// Standard / Elder / High contrast.
   /// Reserved: not saved yet (`themeModeProvider` TODO(storage)).
   static const colourMode = 'colour_mode';
@@ -57,6 +63,7 @@ class KeyConst {
   static const settings = [
     appLanguage,
     onboardingDone,
+    introSeen,
     userType,
     assistantVoice,
     colourMode,

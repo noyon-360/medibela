@@ -9,6 +9,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/navigation.dart';
+import '../../intro/models/intro_page.dart';
+import '../../intro/screens/intro_screen.dart';
 import '../../language/screens/language_screen.dart';
 import '../../widget_gallery/screens/widget_gallery_screen.dart';
 import '../controller/splash_controller.dart';
@@ -153,6 +155,7 @@ class SplashScreen extends ConsumerWidget {
     // TODO(routes): Home doesn't exist yet; it opens the widget gallery.
     final Widget page = switch (next) {
       SplashNext.language => const LanguageScreen(),
+      SplashNext.intro => const IntroScreen(mode: IntroMode.update),
       SplashNext.home => const WidgetGalleryScreen(),
     };
     AppNav.off<void>(page, transition: .fade, duration: SplashTiming.exitFade);

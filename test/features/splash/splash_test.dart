@@ -7,6 +7,8 @@ import 'package:medibela/core/theme/app_text_styles.dart';
 import 'package:medibela/core/theme/app_theme.dart';
 import 'package:medibela/core/utils/l10n.dart';
 import 'package:medibela/core/utils/navigation.dart';
+import 'package:medibela/features/intro/controller/intro_controller.dart';
+import 'package:medibela/features/intro/models/intro_page.dart';
 import 'package:medibela/features/language/controller/language_controller.dart';
 import 'package:medibela/features/language/models/app_language.dart';
 import 'package:medibela/features/onboarding/controller/onboarding_controller.dart';
@@ -15,6 +17,9 @@ import 'package:medibela/features/splash/controller/splash_controller.dart';
 import 'package:medibela/features/splash/screens/splash_screen.dart';
 
 void main() {
+  /// Every intro page seen in its current version.
+  final allSeen = {for (final p in IntroPage.values) p.id: p.version};
+
   group('SplashController', () {
     // testWidgets gives fake time, so Future.delayed runs instantly on pump.
     testWidgets('goes through the 3 frames and finishes at 2 s', (
@@ -44,11 +49,13 @@ void main() {
       WidgetTester tester, {
       AppLanguage? language,
       bool onboardingDone = false,
+      Map<String, int>? introSeen,
     }) async {
       final container = ProviderContainer(
         overrides: [
           savedLanguageProvider.overrideWithValue(language),
           savedOnboardingDoneProvider.overrideWithValue(onboardingDone),
+          savedIntroSeenProvider.overrideWithValue(introSeen ?? allSeen),
         ],
       );
       addTearDown(container.dispose);
@@ -79,6 +86,30 @@ void main() {
         ),
         SplashNext.home,
       );
+    });
+
+    testWidgets('onboarding finished, intro page changed → Intro', (
+      tester,
+    ) async {
+      final seen = {...allSeen, 'scan': IntroPage.scan.version - 1};
+      expect(
+        await nextFor(tester, onboardingDone: true, introSeen: seen),
+        SplashNext.intro,
+      );
+    });
+
+    testWidgets('onboarding finished, new intro page → Intro', (tester) async {
+      final seen = {...allSeen}..remove('family');
+      expect(
+        await nextFor(tester, onboardingDone: true, introSeen: seen),
+        SplashNext.intro,
+      );
+    });
+
+    testWidgets('onboarding unfinished → Language, even with pages pending', (
+      tester,
+    ) async {
+      expect(await nextFor(tester, introSeen: {}), SplashNext.language);
     });
 
     testWidgets('onboarding finished → Home, whatever the language', (

@@ -1,37 +1,171 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:medibela/core/common/widgets/widgets.dart';
+import 'package:medibela/core/constants/key_constants.dart';
 import 'package:medibela/core/theme/app_dimens.dart';
 import 'package:medibela/core/theme/app_theme.dart';
 import 'package:medibela/core/utils/l10n.dart';
 import 'package:medibela/core/utils/navigation.dart';
 import 'package:medibela/features/intro/controller/intro_controller.dart';
 import 'package:medibela/features/intro/models/intro_page.dart';
+import 'package:medibela/features/intro/repo/intro_repo.dart';
 import 'package:medibela/features/intro/screens/intro_screen.dart';
 import 'package:medibela/features/intro/widgets/intro_hero.dart';
 import 'package:medibela/features/language/controller/language_controller.dart';
 import 'package:medibela/features/language/models/app_language.dart';
 import 'package:medibela/features/onboarding/screens/user_type_screen.dart';
+import 'package:medibela/features/widget_gallery/screens/widget_gallery_screen.dart';
 
 void main() {
   setUp(() => FlutterSecureStorage.setMockInitialValues({}));
 
+  /// What [IntroRepo] saved, decoded (null = nothing saved).
+  Future<Map<String, dynamic>?> savedSeen() async {
+    final raw = await const FlutterSecureStorage().read(
+      key: KeyConst.introSeen,
+    );
+    return raw == null ? null : jsonDecode(raw) as Map<String, dynamic>;
+  }
+
+  /// Every page seen in its current version.
+  Map<String, int> allSeen() => {
+    for (final p in IntroPage.values) p.id: p.version,
+  };
+
+  group('IntroPage ids and versions', () {
+    test('ids are unique snake_case, versions start at 1', () {
+      final ids = IntroPage.values.map((p) => p.id).toList();
+      expect(ids.toSet(), hasLength(ids.length));
+      for (final p in IntroPage.values) {
+        expect(p.id, matches(RegExp(r'^[a-z][a-z0-9_]*$')));
+        expect(p.version, greaterThanOrEqualTo(1));
+        expect(IntroPage.fromId(p.id), p);
+      }
+      expect(IntroPage.fromId('nope'), isNull);
+    });
+
+    test('pending: unseen, new and changed pages, in order', () {
+      expect(IntroPage.pending({}), IntroPage.values);
+      expect(IntroPage.pending(allSeen()), isEmpty);
+
+      // A page that was changed (version bumped) since it was seen.
+      final changed = allSeen()..['scan'] = IntroPage.scan.version - 1;
+      expect(IntroPage.pending(changed), [IntroPage.scan]);
+
+      // A page added in a later app version (not in storage yet).
+      final added = allSeen()..remove('family');
+      expect(IntroPage.pending(added), [IntroPage.family]);
+    });
+  });
+
+  group('IntroRepo', () {
+    test('nothing saved → empty', () async {
+      expect(await IntroRepo(const FlutterSecureStorage()).readSeen(), {});
+    });
+
+    test('markSeen saves id → version and merges', () async {
+      final repo = IntroRepo(const FlutterSecureStorage());
+      await repo.markSeen([IntroPage.reminders]);
+      await repo.markSeen([IntroPage.family]);
+      expect(await repo.readSeen(), {
+        'reminders': IntroPage.reminders.version,
+        'family': IntroPage.family.version,
+      });
+    });
+
+    test('quick saves in a row are all kept', () async {
+      final repo = IntroRepo(const FlutterSecureStorage());
+      await Future.wait([
+        for (final p in IntroPage.values) repo.markSeen([p]),
+      ]);
+      expect(await repo.readSeen(), allSeen());
+    });
+
+    test('drops removed pages and tampered values', () async {
+      FlutterSecureStorage.setMockInitialValues({
+        KeyConst.introSeen: jsonEncode({
+          'reminders': 1,
+          'old_page': 3, // removed from the app
+          'scan': 'x',
+          'family': -2,
+        }),
+      });
+      final repo = IntroRepo(const FlutterSecureStorage());
+      expect(await repo.readSeen(), {'reminders': 1});
+
+      await repo.markSeen([IntroPage.scan]);
+      expect(await savedSeen(), {
+        'reminders': 1,
+        'scan': IntroPage.scan.version,
+      });
+    });
+
+    for (final raw in ['not json', '[1, 2]', '"text"', 'x' * 5000]) {
+      test('broken value → empty (${raw.length} chars)', () async {
+        FlutterSecureStorage.setMockInitialValues({KeyConst.introSeen: raw});
+        expect(await IntroRepo(const FlutterSecureStorage()).readSeen(), {});
+      });
+    }
+
+    test('removed by "Delete all my data", kept on logout', () {
+      expect(KeyConst.settings, contains(KeyConst.introSeen));
+      expect(KeyConst.all, contains(KeyConst.introSeen));
+      expect(KeyConst.userData, isNot(contains(KeyConst.introSeen)));
+    });
+  });
+
   group('IntroController', () {
-    test('starts on page 1 and ignores out-of-range pages', () {
-      final container = ProviderContainer();
+    ProviderContainer containerWith(Map<String, int> seen) {
+      final container = ProviderContainer(
+        overrides: [savedIntroSeenProvider.overrideWithValue(seen)],
+      );
       addTearDown(container.dispose);
-      final sub = container.listen(introProvider, (_, _) {});
+      return container;
+    }
+
+    test('onboarding: every page; ignores out-of-range pages', () {
+      final container = containerWith(allSeen());
+      final provider = introProvider(IntroMode.onboarding);
+      final sub = container.listen(provider, (_, _) {});
       addTearDown(sub.close);
 
-      expect(sub.read(), IntroPage.reminders);
-      container.read(introProvider.notifier).setPage(2);
-      expect(sub.read(), IntroPage.family);
+      expect(sub.read().pages, IntroPage.values);
+      expect(sub.read().current, IntroPage.reminders);
+      container.read(provider.notifier).setPage(2);
+      expect(sub.read().current, IntroPage.family);
       expect(sub.read().isLast, isTrue);
-      container.read(introProvider.notifier).setPage(9);
-      container.read(introProvider.notifier).setPage(-1);
-      expect(sub.read(), IntroPage.family);
+      container.read(provider.notifier).setPage(9);
+      container.read(provider.notifier).setPage(-1);
+      expect(sub.read().current, IntroPage.family);
+    });
+
+    test('update: only the new / changed pages', () {
+      final container = containerWith(allSeen()..remove('scan'));
+      final sub = container.listen(introProvider(IntroMode.update), (_, _) {});
+      addTearDown(sub.close);
+      expect(sub.read().pages, [IntroPage.scan]);
+      expect(sub.read().isLast, isTrue);
+    });
+
+    test('saves each settled page; finish saves them all', () async {
+      final container = containerWith({});
+      final provider = introProvider(IntroMode.onboarding);
+      final sub = container.listen(provider, (_, _) {});
+      addTearDown(sub.close);
+      await pumpEventQueue();
+      expect(await savedSeen(), {'reminders': IntroPage.reminders.version});
+
+      container.read(provider.notifier).setPage(1);
+      await pumpEventQueue();
+      expect((await savedSeen())!.keys, {'reminders', 'scan'});
+
+      container.read(provider.notifier).finish();
+      await pumpEventQueue();
+      expect(await savedSeen(), allSeen());
     });
   });
 
@@ -43,14 +177,25 @@ void main() {
       double textScale = 1,
       bool reduceMotion = false,
       Size size = const Size(402, 874),
+      IntroMode introMode = IntroMode.onboarding,
+      Map<String, int> seen = const {},
     }) async {
+      // Storage matches the start-up snapshot, as after AppInitializer.
+      if (seen.isNotEmpty) {
+        FlutterSecureStorage.setMockInitialValues({
+          KeyConst.introSeen: jsonEncode(seen),
+        });
+      }
       tester.view.physicalSize = size * 3;
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [savedLanguageProvider.overrideWithValue(language)],
+          overrides: [
+            savedLanguageProvider.overrideWithValue(language),
+            savedIntroSeenProvider.overrideWithValue(seen),
+          ],
           child: MaterialApp(
             navigatorKey: AppNav.key,
             locale: language.locale,
@@ -64,7 +209,7 @@ void main() {
               ),
               child: child!,
             ),
-            home: const IntroScreen(),
+            home: IntroScreen(mode: introMode),
           ),
         ),
       );
@@ -81,7 +226,14 @@ void main() {
 
     IntroPage currentPage(WidgetTester tester) =>
         ProviderScope.containerOf(tester.element(find.byType(IntroScreen)))
-            .read(introProvider);
+            .read(introProvider(IntroMode.onboarding))
+            .current;
+
+    Future<void> pumpNavigation(WidgetTester tester) async {
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
 
     testWidgets('page 1 shows the Figma content and sizes', (tester) async {
       await pumpScreen(tester);
@@ -142,13 +294,47 @@ void main() {
       expect(currentPage(tester), IntroPage.scan);
     });
 
-    testWidgets('Skip leaves from any page', (tester) async {
+    testWidgets('Skip leaves from any page and marks every page seen', (
+      tester,
+    ) async {
       await pumpScreen(tester);
       await tester.tap(find.text('Skip'));
-      for (var i = 0; i < 10; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
+      await pumpNavigation(tester);
       expect(find.byType(UserTypeScreen), findsOneWidget);
+      expect(await savedSeen(), allSeen());
+    });
+
+    testWidgets('update mode: only the changed page, then Home', (
+      tester,
+    ) async {
+      final seen = allSeen()..['scan'] = 0; // scan changed since
+      await pumpScreen(tester, introMode: IntroMode.update, seen: seen);
+
+      expect(find.text('Scan the pack, see the medicine'), findsOneWidget);
+      expect(find.text('Never miss a dose'), findsNothing);
+      // One page: it is the last, and the dots say "1 of 1".
+      expect(find.text('Get started'), findsOneWidget);
+      final dots = tester.widget<AppPageDots>(find.byType(AppPageDots));
+      expect((dots.count, dots.index), (1, 0));
+
+      await tester.tap(find.text('Get started'));
+      await pumpNavigation(tester);
+      expect(find.byType(WidgetGalleryScreen), findsOneWidget);
+      expect(find.byType(UserTypeScreen), findsNothing);
+      expect(await savedSeen(), allSeen());
+    });
+
+    testWidgets('update mode: Skip also goes Home', (tester) async {
+      await pumpScreen(
+        tester,
+        introMode: IntroMode.update,
+        seen: {'reminders': IntroPage.reminders.version},
+      );
+      expect(find.text('Next'), findsOneWidget); // scan + family
+      await tester.tap(find.text('Skip'));
+      await pumpNavigation(tester);
+      expect(find.byType(WidgetGalleryScreen), findsOneWidget);
+      expect(await savedSeen(), allSeen());
     });
 
     testWidgets('Reduce motion: Next jumps without a slide', (tester) async {

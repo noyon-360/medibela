@@ -7,7 +7,7 @@ import '../repo/onboarding_repo.dart';
 ///
 /// `.autoDispose`: screen state, thrown away when onboarding moves on (the
 /// answer itself is saved by [UserTypeController.confirm]). The state is a
-/// single enum, so no State class is needed (like `introProvider`).
+/// single enum, so no State class is needed (like `themeModeProvider`).
 ///
 ///   ref.watch(userTypeProvider.select((t) => t == type))  // one card
 ///   ref.read(userTypeProvider.notifier).select(type)       // card tap

@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/intro/controller/intro_controller.dart';
+import '../../features/intro/repo/intro_repo.dart';
 import '../../features/language/controller/language_controller.dart';
 import '../../features/language/repo/language_repo.dart';
 import '../../features/onboarding/controller/onboarding_controller.dart';
@@ -18,6 +20,8 @@ import 'core_provider.dart';
 ///   already in the right language and direction;
 /// - whether onboarding is finished (the splash opens Home when it is,
 ///   the Language screen when not);
+/// - the intro pages already seen, so a finished user sees new / changed
+///   intro pages after an update;
 /// - 0–9 digits in every language ([AppDigits]);
 /// - the Noto font licence for Settings → Licences.
 ///
@@ -32,15 +36,17 @@ class AppInitializer {
     AppDigits.useNativeDigits();
 
     final storage = createSecureStorage();
-    final (savedLanguage, onboardingDone) = await (
+    final (savedLanguage, onboardingDone, introSeen) = await (
       LanguageRepo(storage).read(),
       OnboardingRepo(storage).isDone(),
+      IntroRepo(storage).readSeen(),
     ).wait;
 
     return ProviderContainer(
       overrides: [
         savedLanguageProvider.overrideWithValue(savedLanguage),
         savedOnboardingDoneProvider.overrideWithValue(onboardingDone),
+        savedIntroSeenProvider.overrideWithValue(introSeen),
       ],
     );
   }

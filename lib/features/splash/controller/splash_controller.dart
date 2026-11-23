@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../intro/controller/intro_controller.dart';
+import '../../intro/models/intro_page.dart';
 import '../../onboarding/controller/onboarding_controller.dart';
 
 /// Figma "Loading · Animation" → 6 · Splash loading:
@@ -35,7 +37,16 @@ enum SplashStage {
 }
 
 /// Where the splash goes when it's done.
-enum SplashNext { language, home }
+enum SplashNext {
+  /// Onboarding not finished: start it (again) from the Language screen.
+  language,
+
+  /// Onboarding finished, but this version has new / changed intro pages:
+  /// show those (`IntroMode.update`), then Home.
+  intro,
+
+  home,
+}
 
 /// One piece of start-up work (open the local DB, load the language,
 /// schedule alarms…). The splash waits for all of them before frame 3.
@@ -129,10 +140,14 @@ class SplashController extends Notifier<SplashState> {
     state = state.copyWith(next: _nextScreen());
   }
 
-  /// Onboarding finished → Home; otherwise the whole onboarding again from
-  /// the Language screen (a saved language is preselected there, it doesn't
-  /// skip the screen). Read at start-up by AppInitializer from secure storage.
-  SplashNext _nextScreen() => ref.read(savedOnboardingDoneProvider)
-      ? SplashNext.home
-      : SplashNext.language;
+  /// Onboarding not finished → the whole onboarding again from the
+  /// Language screen (a saved language is preselected there, it doesn't
+  /// skip the screen). Finished → the new / changed intro pages first if
+  /// there are any, otherwise Home. Both values are read at start-up by
+  /// AppInitializer from secure storage.
+  SplashNext _nextScreen() {
+    if (!ref.read(savedOnboardingDoneProvider)) return SplashNext.language;
+    final pending = IntroPage.pending(ref.read(savedIntroSeenProvider));
+    return pending.isEmpty ? SplashNext.home : SplashNext.intro;
+  }
 }

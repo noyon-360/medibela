@@ -5,15 +5,52 @@ import '../../../l10n/app_localizations.dart';
 ///
 /// Each page = animated picture (`IntroArt`) + title + body. Text comes
 /// from l10n, so the page list itself holds no user-facing strings.
+///
+/// Seen tracking (`IntroRepo`): the app saves, per page, the [version] the
+/// user has seen under its [id]. After an app update, a user who finished
+/// onboarding sees again only the pages that are new or whose version
+/// changed (`IntroMode.update`).
+///
+/// When you change the intro:
+/// - **Changed a page** (text, picture, meaning): bump its [version].
+///   A typo fix that changes nothing for the user doesn't need a bump.
+/// - **New page**: add a value with a new [id] and `version: 1`.
+/// - **Removed page**: delete the value; its saved entry is dropped on the
+///   next save. Never reuse its [id] for a different page.
+/// - Never change an existing [id] (renaming the Dart value is fine): a new
+///   id counts as a new page, so everyone would see it again.
 enum IntroPage {
   /// 3.1: clock, "Never miss a dose".
-  reminders,
+  reminders(id: 'reminders', version: 1),
 
   /// 3.2: scan, "Scan the pack, see the medicine".
-  scan,
+  scan(id: 'scan', version: 1),
 
   /// 3.3: users, "Care that includes family".
-  family;
+  family(id: 'family', version: 1);
+
+  const IntroPage({required this.id, required this.version});
+
+  /// Stable storage id: snake_case, never changed, never reused.
+  final String id;
+
+  /// Content version, starting at 1. Bump it when the page changes.
+  final int version;
+
+  /// The page with [id], or null for an unknown / removed page.
+  static IntroPage? fromId(String id) {
+    for (final p in values) {
+      if (p.id == id) return p;
+    }
+    return null;
+  }
+
+  /// The pages the user hasn't seen in their current version, in carousel
+  /// order. [seen] maps page id → version seen (from `IntroRepo`).
+  static List<IntroPage> pending(Map<String, int> seen) => [
+    for (final p in values)
+      if (seen[p.id] != p.version) p,
+  ];
 
   /// One loop of the picture animation (Figma 112:168 story, smoothed):
   /// intro → hold with idle motion → exit back to the first frame. The
@@ -34,6 +71,14 @@ enum IntroPage {
     scan => l10n.introScanBody,
     family => l10n.introFamilyBody,
   };
+}
 
-  bool get isLast => index == values.length - 1;
+/// Why the intro is open.
+enum IntroMode {
+  /// First run, inside onboarding: every page, then "4 Who is it for".
+  onboarding,
+
+  /// Onboarding was finished before, but this app version has new or
+  /// changed pages: only those, then Home.
+  update,
 }
