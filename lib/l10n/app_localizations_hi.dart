@@ -93,6 +93,28 @@ class AppLocalizationsHi extends AppLocalizations {
   String get introArtCaregiver => 'देखभालकर्ता';
 
   @override
+  String get introDisplayTitle => 'पढ़ने में आसान, आपके हिसाब से';
+
+  @override
+  String get introDisplayBody =>
+      'बड़ा टेक्स्ट या गहरे रंग, ताकि हर रिमाइंडर साफ़ पढ़ा जा सके।';
+
+  @override
+  String get introArtDose => 'सुबह 8:00 · 1 गोली';
+
+  @override
+  String get introArtMarkTaken => 'दवा ले ली';
+
+  @override
+  String get introArtModeStandard => 'सामान्य';
+
+  @override
+  String get introArtModeElder => 'बड़ा टेक्स्ट';
+
+  @override
+  String get introArtModeContrast => 'हाई कॉन्ट्रास्ट';
+
+  @override
   String get whoTitle => 'MediBela कौन इस्तेमाल करेगा?';
 
   @override

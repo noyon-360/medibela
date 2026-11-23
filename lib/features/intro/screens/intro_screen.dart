@@ -7,8 +7,8 @@ import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/l10n.dart';
 import '../../../core/utils/navigation.dart';
+import '../../home/screens/home_screen.dart';
 import '../../onboarding/screens/user_type_screen.dart';
-import '../../widget_gallery/screens/widget_gallery_screen.dart';
 import '../controller/intro_controller.dart';
 import '../models/intro_page.dart';
 import '../widgets/intro_art.dart';
@@ -168,10 +168,9 @@ class _IntroScreenState extends ConsumerState<IntroScreen>
   /// - Update: Home.
   void _finish() {
     ref.read(_provider.notifier).finish();
-    // TODO(routes): Home doesn't exist yet; it opens the widget gallery.
     final Widget next = switch (widget.mode) {
       IntroMode.onboarding => const UserTypeScreen(),
-      IntroMode.update => const WidgetGalleryScreen(),
+      IntroMode.update => const HomeScreen(),
     };
     AppNav.off<void>(next);
   }

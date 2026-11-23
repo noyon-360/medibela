@@ -30,6 +30,13 @@ class OnboardingRepo {
 
   static const _done = 'true';
 
+  /// The keys this repo owns (all in `KeyConst.settings`).
+  static const _keys = [
+    KeyConst.onboardingDone,
+    KeyConst.userType,
+    KeyConst.assistantVoice,
+  ];
+
   // ---------------------------------------------------------------------------
   // Finished ("8 Account": Skip, use offline / account created)
   // ---------------------------------------------------------------------------
@@ -62,9 +69,11 @@ class OnboardingRepo {
 
   // ---------------------------------------------------------------------------
 
-  /// Removes every onboarding answer (restart onboarding).
+  /// Removes every onboarding answer (restart onboarding). The language,
+  /// colour mode and seen intro pages stay; "Delete all my data" is
+  /// `StorageCleaner.deleteAll`, not this.
   Future<void> clear() async {
-    for (final key in KeyConst.settings) {
+    for (final key in _keys) {
       await _storage.delete(key: key);
     }
   }

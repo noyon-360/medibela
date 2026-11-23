@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/assets_const.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/utils/app_svg.dart';
 import '../../../core/utils/l10n.dart';
@@ -28,7 +29,11 @@ import '../models/intro_page.dart';
 /// fit the card. Text inside grows with the system text size up to
 /// [AppIntroArt.maxTextScale] so the picture keeps its layout.
 ///
-/// Used on: Intro 1–3 (29:211 / 29:246 / 29:281), inside `IntroHero`.
+/// Intro 4 (Easy to read) is not in Figma yet; it follows the same
+/// timing helpers and card style.
+///
+/// Used on: Intro 1–3 (29:211 / 29:246 / 29:281) and Intro 4, inside
+/// `IntroHero`.
 class IntroArt extends StatelessWidget {
   const IntroArt({
     super.key,
@@ -62,6 +67,7 @@ class IntroArt extends StatelessWidget {
               IntroPage.reminders => _RemindersArt(time, still: still),
               IntroPage.scan => _ScanArt(time),
               IntroPage.family => _FamilyArt(time),
+              IntroPage.display => _DisplayArt(time, still: still),
             },
           ),
         ),
@@ -74,6 +80,7 @@ class IntroArt extends StatelessWidget {
     IntroPage.reminders => _RemindersArt.settled,
     IntroPage.scan => _ScanArt.settled,
     IntroPage.family => _FamilyArt.settled,
+    IntroPage.display => 0, // its still frame is a separate layout
   };
 }
 
@@ -663,6 +670,450 @@ class _Person extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
       ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Intro 4 · Easy to read, your way (not in Figma yet), loop 6 s
+// ---------------------------------------------------------------------------
+
+/// A sample reminder screen shows the three looks in turn: Standard →
+/// Elder (bigger text, 64 pt button) → High contrast (black borders,
+/// stronger colours) → back to Standard, so the loop is seamless. The
+/// chip above names the look (glyph + word, never colour alone) and gives
+/// a small pulse on each change.
+///
+/// Only this picture is drawn in the other palettes ([AppPalette.lerp]);
+/// the app's own theme never changes here. Choosing a look belongs to the
+/// future theme settings.
+///
+/// Reduce motion: the three looks stacked, each named beside it.
+class _DisplayArt extends StatelessWidget {
+  const _DisplayArt(this.time, {required this.still});
+
+  final _Time time;
+  final bool still;
+
+  /// Elder look: in 1.4–2.0 s, out 3.4–4.0 s (as High contrast comes in).
+  static double elder(double s) =>
+      _p(s, 1.4, 2.0, Curves.easeInOutCubic) *
+      (1 - _p(s, 3.4, 4.0, Curves.easeInOutCubic));
+
+  /// High contrast look: in 3.4–4.0 s, out 5.4–6.0 s (back to Standard).
+  static double contrast(double s) =>
+      _p(s, 3.4, 4.0, Curves.easeInOutCubic) *
+      (1 - _p(s, 5.4, 6.0, Curves.easeInOutCubic));
+
+  static double standard(double s) =>
+      (1 - elder(s) - contrast(s)).clamp(0.0, 1.0);
+
+  /// A chip label shows only in the second half of its look's blend: the
+  /// old name fades out before the new one fades in (no overlapping words).
+  static double _labelIn(double weight) => ((weight - 0.5) * 2).clamp(0.0, 1.0);
+
+  /// The chip pulses 100 → 106 % on each change.
+  static double _chipScale(double s) =>
+      1 + 0.06 * (_bump(s, 1.4, 2.0) + _bump(s, 3.4, 4.0) + _bump(s, 5.4, 6.0));
+
+  @override
+  Widget build(BuildContext context) {
+    if (still) return const _DisplayStill();
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: 0,
+          right: 0,
+          top: AppIntroArt.displayChipTop,
+          child: Center(
+            child: ScaleTransition(
+              scale: time.at(_chipScale),
+              child: _ModeChip(
+                standard: time.at((s) => _labelIn(standard(s))),
+                elder: time.at((s) => _labelIn(elder(s))),
+                contrast: time.at((s) => _labelIn(contrast(s))),
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          left: AppIntroArt.displayScreenSide,
+          right: AppIntroArt.displayScreenSide,
+          top: AppIntroArt.displayScreenTop,
+          child: AnimatedBuilder(
+            animation: time.animation,
+            builder: (context, _) {
+              final s = time.seconds;
+              return FittedBox(
+                fit: BoxFit.fitWidth,
+                child: _SampleScreen(elder: elder(s), contrast: contrast(s)),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Floating card like [_ArtChip] naming the look on screen. The three
+/// labels cross-fade; the chip keeps the widest one's size so it doesn't
+/// jump.
+class _ModeChip extends StatelessWidget {
+  const _ModeChip({
+    required this.standard,
+    required this.elder,
+    required this.contrast,
+  });
+
+  /// Opacity of each look's name (0 → 1).
+  final Animation<double> standard;
+  final Animation<double> elder;
+  final Animation<double> contrast;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final outlined = c.primarySoft == c.bgCard;
+
+    return Container(
+      constraints: const BoxConstraints(maxWidth: AppIntroArt.chipMaxWidth),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppIntroArt.chipPadH,
+        vertical: AppIntroArt.chipPadV,
+      ),
+      decoration: BoxDecoration(
+        color: c.bgCard,
+        borderRadius: BorderRadius.circular(AppIntroArt.chipRadius),
+        boxShadow: AppShadows.raised,
+        border: outlined ? Border.all(color: c.border) : null,
+      ),
+      child: Stack(
+        alignment: AlignmentDirectional.centerStart,
+        children: [
+          FadeTransition(
+            opacity: standard,
+            child: const _ModeLabel(AppThemeMode.standard),
+          ),
+          FadeTransition(
+            opacity: elder,
+            child: const _ModeLabel(AppThemeMode.elder),
+          ),
+          FadeTransition(
+            opacity: contrast,
+            child: const _ModeLabel(AppThemeMode.highContrast),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Glyph circle + the look's name.
+class _ModeLabel extends StatelessWidget {
+  const _ModeLabel(this.mode);
+
+  final AppThemeMode mode;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: AppIntroArt.chipIconCircle,
+          height: AppIntroArt.chipIconCircle,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: c.primarySoft,
+            shape: BoxShape.circle,
+          ),
+          child: _ModeGlyph(mode, color: c.primary),
+        ),
+        const SizedBox(width: AppIntroArt.chipGap),
+        Flexible(
+          child: Text(
+            _modeName(context, mode),
+            style: context.text.label.copyWith(color: c.textPrimary),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+String _modeName(BuildContext context, AppThemeMode mode) {
+  final l10n = context.l10n;
+  return switch (mode) {
+    AppThemeMode.standard => l10n.introArtModeStandard,
+    AppThemeMode.elder => l10n.introArtModeElder,
+    AppThemeMode.highContrast => l10n.introArtModeContrast,
+  };
+}
+
+/// The look's symbol: a small "Aa" (Standard), a large bold "Aa" (Elder),
+/// a half-filled circle (High contrast). Decorative: the word next to it
+/// carries the meaning, so it is hidden from screen readers.
+class _ModeGlyph extends StatelessWidget {
+  const _ModeGlyph(this.mode, {required this.color});
+
+  final AppThemeMode mode;
+  final Color color;
+
+  /// Typographic sample, the same in every language (like iOS's text-size
+  /// icon); not user-facing copy.
+  static const _sample = 'Aa';
+
+  @override
+  Widget build(BuildContext context) {
+    final glyph = switch (mode) {
+      AppThemeMode.highContrast => CustomPaint(
+        size: const Size.square(AppIntroArt.displayGlyph),
+        painter: _ContrastGlyphPainter(color),
+      ),
+      _ => FittedBox(
+        child: Text(
+          _sample,
+          textScaler: TextScaler.noScaling,
+          style:
+              (mode == AppThemeMode.elder
+                      ? context.text.heading
+                      : context.text.overline)
+                  .copyWith(color: color, height: 1),
+        ),
+      ),
+    };
+    return ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: AppIntroArt.displayGlyph,
+        child: Center(child: glyph),
+      ),
+    );
+  }
+}
+
+/// A ring with its start half filled (the common contrast symbol).
+class _ContrastGlyphPainter extends CustomPainter {
+  const _ContrastGlyphPainter(this.color);
+
+  final Color color;
+
+  static const _stroke = 2.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centre = size.center(Offset.zero);
+    final radius = (size.shortestSide - _stroke) / 2;
+    final paint = Paint()..color = color;
+    canvas
+      ..drawCircle(
+        centre,
+        radius,
+        paint
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = _stroke,
+      )
+      ..drawArc(
+        Rect.fromCircle(center: centre, radius: radius),
+        math.pi / 2,
+        math.pi,
+        true,
+        paint..style = PaintingStyle.fill,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_ContrastGlyphPainter old) => old.color != color;
+}
+
+/// A sample "Today" screen at real phone size: one reminder card with a
+/// "Mark as taken" button, drawn in a mix of the three looks.
+/// [elder] / [contrast] (0 → 1) blend the palette, text and sizes from
+/// Standard. Decorative (it is not a real button), so hidden from screen
+/// readers; the chip says which look is shown.
+class _SampleScreen extends StatelessWidget {
+  const _SampleScreen({required this.elder, required this.contrast});
+
+  final double elder;
+  final double contrast;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final t = context.text;
+    final p = AppPalette.standard
+        .lerp(AppPalette.elder, elder)
+        .lerp(AppPalette.highContrast, contrast);
+    final disc = _lerp(
+      AppIntroArt.displayDisc,
+      AppIntroArt.displayDiscElder,
+      elder,
+    );
+    final border = BorderSide(
+      color: p.border,
+      width: _lerp(
+        AppIntroArt.displayBorder,
+        AppIntroArt.displayBorderContrast,
+        contrast,
+      ),
+    );
+
+    final card = Container(
+      padding: const EdgeInsets.all(AppIntroArt.displaySamplePad),
+      decoration: BoxDecoration(
+        color: p.bgCard,
+        borderRadius: AppRadius.cardRadius,
+        border: Border.fromBorderSide(border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: disc,
+                height: disc,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: p.primarySoft,
+                  shape: BoxShape.circle,
+                  border: p.primarySoft == p.bgCard
+                      ? Border.fromBorderSide(border)
+                      : null,
+                ),
+                child: AppSvg.icon(
+                  AppAssets.icons.pill,
+                  size: _lerp(
+                    AppIntroArt.displayDiscIcon,
+                    AppIntroArt.displayDiscIconElder,
+                    elder,
+                  ),
+                  color: p.primary,
+                ),
+              ),
+              const SizedBox(width: AppIntroArt.displayGap),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.introArtScanResult,
+                      style: TextStyle.lerp(
+                        t.bodyStrong,
+                        t.elderStrong,
+                        elder,
+                      )!.copyWith(color: p.textPrimary),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      l10n.introArtDose,
+                      style: TextStyle.lerp(
+                        t.caption,
+                        t.elderLabel,
+                        elder,
+                      )!.copyWith(color: p.textSecondary),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppIntroArt.displaySamplePad),
+          Container(
+            height: _lerp(
+              AppSizes.buttonHeight,
+              AppSizes.buttonHeightElder,
+              elder,
+            ),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppIntroArt.displayGap,
+            ),
+            decoration: BoxDecoration(
+              color: p.primary,
+              borderRadius: AppRadius.cardRadius,
+            ),
+            child: Text(
+              l10n.introArtMarkTaken,
+              style: TextStyle.lerp(
+                t.button,
+                t.elderButton,
+                elder,
+              )!.copyWith(color: p.onPrimary),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return ExcludeSemantics(
+      child: Container(
+        width: AppIntroArt.displaySampleWidth,
+        padding: const EdgeInsets.all(AppIntroArt.displaySamplePad),
+        decoration: BoxDecoration(
+          color: p.bgApp,
+          borderRadius: BorderRadius.circular(AppIntroArt.displaySampleRadius),
+          border: Border.fromBorderSide(border),
+          boxShadow: AppShadows.raised,
+        ),
+        child: card,
+      ),
+    );
+  }
+}
+
+/// Reduce motion: the three looks stacked, each named beside it.
+class _DisplayStill extends StatelessWidget {
+  const _DisplayStill();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget look(AppThemeMode mode) => Row(
+      children: [
+        SizedBox(
+          width: AppIntroArt.displayStillWidth,
+          child: FittedBox(
+            fit: BoxFit.fitWidth,
+            child: _SampleScreen(
+              elder: mode == AppThemeMode.elder ? 1 : 0,
+              contrast: mode == AppThemeMode.highContrast ? 1 : 0,
+            ),
+          ),
+        ),
+        const SizedBox(width: AppIntroArt.displayStillGap),
+        Expanded(
+          child: Text(
+            _modeName(context, mode),
+            style: context.text.label.copyWith(
+              color: context.colors.textPrimary,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    );
+
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final (i, mode) in AppThemeMode.values.indexed) ...[
+            if (i > 0) const SizedBox(height: AppIntroArt.displayStillGap),
+            look(mode),
+          ],
+        ],
+      ),
     );
   }
 }

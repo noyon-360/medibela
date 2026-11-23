@@ -41,8 +41,8 @@ class KeyConst {
   /// Used by `IntroRepo`.
   static const introSeen = 'intro_seen';
 
-  /// Standard / Elder / High contrast.
-  /// Reserved: not saved yet (`themeModeProvider` TODO(storage)).
+  /// Standard / Elder / High contrast: 'standard', 'elder' or
+  /// 'high_contrast'. Used by `ThemeModeRepo`.
   static const colourMode = 'colour_mode';
 
   // ===========================================================================

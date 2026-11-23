@@ -93,6 +93,28 @@ class AppLocalizationsBn extends AppLocalizations {
   String get introArtCaregiver => 'যত্নকারী';
 
   @override
+  String get introDisplayTitle => 'পড়তে সহজ, আপনার মতো করে';
+
+  @override
+  String get introDisplayBody =>
+      'বড় লেখা বা আরও স্পষ্ট রং, যাতে প্রতিটি রিমাইন্ডার পরিষ্কার পড়া যায়।';
+
+  @override
+  String get introArtDose => 'সকাল 8:00 · 1টি ট্যাবলেট';
+
+  @override
+  String get introArtMarkTaken => 'খাওয়া হয়েছে';
+
+  @override
+  String get introArtModeStandard => 'সাধারণ';
+
+  @override
+  String get introArtModeElder => 'বড় লেখা';
+
+  @override
+  String get introArtModeContrast => 'উচ্চ কনট্রাস্ট';
+
+  @override
   String get whoTitle => 'কে MediBela ব্যবহার করবেন?';
 
   @override

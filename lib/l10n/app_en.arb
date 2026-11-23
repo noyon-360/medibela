@@ -115,6 +115,34 @@
   "@introArtCaregiver": {
     "description": "Intro page 3 animation: label under the caregiver's circle."
   },
+  "introDisplayTitle": "Easy to read, your way",
+  "@introDisplayTitle": {
+    "description": "Intro page 4 title: the app has easy-to-read display modes (shown only, not chosen here)."
+  },
+  "introDisplayBody": "Bigger text or stronger colours, so every reminder is clear to read.",
+  "@introDisplayBody": {
+    "description": "Intro page 4 text."
+  },
+  "introArtDose": "8:00 AM · 1 tablet",
+  "@introArtDose": {
+    "description": "Intro page 4 animation: dose line on the sample reminder card."
+  },
+  "introArtMarkTaken": "Mark as taken",
+  "@introArtMarkTaken": {
+    "description": "Intro page 4 animation: button on the sample reminder card."
+  },
+  "introArtModeStandard": "Standard",
+  "@introArtModeStandard": {
+    "description": "Intro page 4 animation: label for the Standard display mode."
+  },
+  "introArtModeElder": "Bigger text",
+  "@introArtModeElder": {
+    "description": "Intro page 4 animation: label for the Elder display mode (bigger text and buttons)."
+  },
+  "introArtModeContrast": "High contrast",
+  "@introArtModeContrast": {
+    "description": "Intro page 4 animation: label for the High contrast display mode."
+  },
   "whoTitle": "Who will use MediBela?",
   "@whoTitle": {
     "description": "Who is it for (onboarding) title."

@@ -13,7 +13,8 @@ final languageRepoProvider = Provider<LanguageRepo>(
 ///
 /// Only the language code is stored. Values read back are checked against
 /// [AppLanguage], so a tampered or outdated value is ignored.
-/// TODO(privacy): "Delete all my data" must call [clear].
+/// Logout keeps it; "Delete all my data" removes it through
+/// `StorageCleaner.deleteAll` (the key is in `KeyConst.settings`).
 class LanguageRepo {
   const LanguageRepo(this._storage);
 

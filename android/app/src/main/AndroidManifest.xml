@@ -7,10 +7,21 @@
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <!-- Security (CLAUDE.md §5):
+         - No app-data backup or device-to-device transfer: health data must
+           not leave the phone, and secure-storage values can't be decrypted
+           elsewhere anyway (their Keystore key never leaves this device).
+           allowBackup / fullBackupContent cover Android 11 and older,
+           dataExtractionRules covers Android 12+.
+         - HTTPS only: no cleartext (http://) traffic. -->
     <application
         android:label="medibela"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"

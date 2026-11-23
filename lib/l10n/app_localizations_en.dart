@@ -93,6 +93,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get introArtCaregiver => 'Caregiver';
 
   @override
+  String get introDisplayTitle => 'Easy to read, your way';
+
+  @override
+  String get introDisplayBody =>
+      'Bigger text or stronger colours, so every reminder is clear to read.';
+
+  @override
+  String get introArtDose => '8:00 AM · 1 tablet';
+
+  @override
+  String get introArtMarkTaken => 'Mark as taken';
+
+  @override
+  String get introArtModeStandard => 'Standard';
+
+  @override
+  String get introArtModeElder => 'Bigger text';
+
+  @override
+  String get introArtModeContrast => 'High contrast';
+
+  @override
   String get whoTitle => 'Who will use MediBela?';
 
   @override

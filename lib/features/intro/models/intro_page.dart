@@ -1,7 +1,8 @@
 import '../../../l10n/app_localizations.dart';
 
 /// The intro carousel pages, in order. Figma "1 · Onboarding" →
-/// 3.1 Intro (29:211), 3.2 Intro (29:246), 3.3 Intro (29:281).
+/// 3.1 Intro (29:211), 3.2 Intro (29:246), 3.3 Intro (29:281), plus 3.4
+/// "Easy to read" (not in Figma yet; same layout as 3.1–3.3).
 ///
 /// Each page = animated picture (`IntroArt`) + title + body. Text comes
 /// from l10n, so the page list itself holds no user-facing strings.
@@ -27,7 +28,12 @@ enum IntroPage {
   scan(id: 'scan', version: 1),
 
   /// 3.3: users, "Care that includes family".
-  family(id: 'family', version: 1);
+  family(id: 'family', version: 1),
+
+  /// 3.4: "Easy to read, your way". Shows that the app has Standard,
+  /// Elder and High contrast looks; it doesn't change the app's theme
+  /// (choosing a mode belongs to the future theme settings).
+  display(id: 'display', version: 1);
 
   const IntroPage({required this.id, required this.version});
 
@@ -58,18 +64,21 @@ enum IntroPage {
   Duration get artLoop => switch (this) {
     reminders => const Duration(milliseconds: 4200),
     scan || family => const Duration(milliseconds: 4400),
+    display => const Duration(milliseconds: 6000),
   };
 
   String title(AppLocalizations l10n) => switch (this) {
     reminders => l10n.introRemindersTitle,
     scan => l10n.introScanTitle,
     family => l10n.introFamilyTitle,
+    display => l10n.introDisplayTitle,
   };
 
   String body(AppLocalizations l10n) => switch (this) {
     reminders => l10n.introRemindersBody,
     scan => l10n.introScanBody,
     family => l10n.introFamilyBody,
+    display => l10n.introDisplayBody,
   };
 }
 

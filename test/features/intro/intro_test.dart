@@ -6,10 +6,12 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:medibela/core/common/widgets/widgets.dart';
 import 'package:medibela/core/constants/key_constants.dart';
+import 'package:medibela/core/theme/app_colors.dart';
 import 'package:medibela/core/theme/app_dimens.dart';
 import 'package:medibela/core/theme/app_theme.dart';
 import 'package:medibela/core/utils/l10n.dart';
 import 'package:medibela/core/utils/navigation.dart';
+import 'package:medibela/features/home/screens/home_screen.dart';
 import 'package:medibela/features/intro/controller/intro_controller.dart';
 import 'package:medibela/features/intro/models/intro_page.dart';
 import 'package:medibela/features/intro/repo/intro_repo.dart';
@@ -18,7 +20,6 @@ import 'package:medibela/features/intro/widgets/intro_hero.dart';
 import 'package:medibela/features/language/controller/language_controller.dart';
 import 'package:medibela/features/language/models/app_language.dart';
 import 'package:medibela/features/onboarding/screens/user_type_screen.dart';
-import 'package:medibela/features/widget_gallery/screens/widget_gallery_screen.dart';
 
 void main() {
   setUp(() => FlutterSecureStorage.setMockInitialValues({}));
@@ -137,10 +138,13 @@ void main() {
       expect(sub.read().current, IntroPage.reminders);
       container.read(provider.notifier).setPage(2);
       expect(sub.read().current, IntroPage.family);
+      expect(sub.read().isLast, isFalse);
+      container.read(provider.notifier).setPage(3);
+      expect(sub.read().current, IntroPage.display);
       expect(sub.read().isLast, isTrue);
       container.read(provider.notifier).setPage(9);
       container.read(provider.notifier).setPage(-1);
-      expect(sub.read().current, IntroPage.family);
+      expect(sub.read().current, IntroPage.display);
     });
 
     test('update: only the new / changed pages', () {
@@ -275,6 +279,11 @@ void main() {
       await settlePage(tester);
       expect(currentPage(tester), IntroPage.family);
       expect(find.text('Care that includes family'), findsOneWidget);
+
+      await tester.tap(find.text('Next'));
+      await settlePage(tester);
+      expect(currentPage(tester), IntroPage.display);
+      expect(find.text('Easy to read, your way'), findsOneWidget);
       expect(find.text('Get started'), findsOneWidget);
       expect(find.text('Next'), findsNothing);
 
@@ -319,7 +328,7 @@ void main() {
 
       await tester.tap(find.text('Get started'));
       await pumpNavigation(tester);
-      expect(find.byType(WidgetGalleryScreen), findsOneWidget);
+      expect(find.byType(HomeScreen), findsOneWidget);
       expect(find.byType(UserTypeScreen), findsNothing);
       expect(await savedSeen(), allSeen());
     });
@@ -330,10 +339,10 @@ void main() {
         introMode: IntroMode.update,
         seen: {'reminders': IntroPage.reminders.version},
       );
-      expect(find.text('Next'), findsOneWidget); // scan + family
+      expect(find.text('Next'), findsOneWidget); // scan, family, display
       await tester.tap(find.text('Skip'));
       await pumpNavigation(tester);
-      expect(find.byType(WidgetGalleryScreen), findsOneWidget);
+      expect(find.byType(HomeScreen), findsOneWidget);
       expect(await savedSeen(), allSeen());
     });
 
@@ -499,6 +508,97 @@ void main() {
         final caregiver = tester.getCenter(find.text('مقدّم الرعاية'));
         expect(you.dx, greaterThan(caregiver.dx));
         expect(find.text('أمّا تناولت جرعتها'), findsOneWidget);
+      });
+
+      group('page 4 (Easy to read)', () {
+        Future<void> openPage4(WidgetTester tester) async {
+          for (var i = 0; i < 3; i++) {
+            await tester.tap(find.text('Next'));
+            await settlePage(tester);
+          }
+          expect(currentPage(tester), IntroPage.display);
+        }
+
+        /// Opacity of the chip label [text] (its own cross-fade).
+        double labelOpacity(WidgetTester tester, String text) =>
+            cardOpacity(tester, text);
+
+        /// The sample "Mark as taken" button, in sample-screen points
+        /// (before the picture is scaled down).
+        double buttonHeight(WidgetTester tester) => tester
+            .widget<Container>(
+              find
+                  .ancestor(
+                    of: find.text('Mark as taken'),
+                    matching: find.byType(Container),
+                  )
+                  .first,
+            )
+            .constraints!
+            .maxHeight;
+
+        testWidgets('Standard → Elder → High contrast → Standard, seamless', (
+          tester,
+        ) async {
+          await pumpScreen(tester);
+          await openPage4(tester);
+          await tester.pump(); // loop starts at 0 s
+
+          // 0.8 s: Standard.
+          await tester.pump(ms(800));
+          expect(labelOpacity(tester, 'Standard'), closeTo(1, 0.01));
+          expect(labelOpacity(tester, 'Bigger text'), 0);
+          expect(buttonHeight(tester), AppSizes.buttonHeight);
+
+          // 2.6 s: Elder, real Elder button height.
+          await tester.pump(ms(1800));
+          expect(labelOpacity(tester, 'Bigger text'), closeTo(1, 0.01));
+          expect(labelOpacity(tester, 'Standard'), 0);
+          expect(buttonHeight(tester), AppSizes.buttonHeightElder);
+
+          // 4.6 s: High contrast, Standard sizes again.
+          await tester.pump(ms(2000));
+          expect(labelOpacity(tester, 'High contrast'), closeTo(1, 0.01));
+          expect(labelOpacity(tester, 'Bigger text'), 0);
+          expect(buttonHeight(tester), AppSizes.buttonHeight);
+
+          // Just past the 6 s restart: Standard again (no jump).
+          await tester.pump(ms(1500));
+          expect(labelOpacity(tester, 'Standard'), closeTo(1, 0.01));
+          expect(tester.takeException(), isNull);
+        });
+
+        testWidgets("never changes the app's theme", (tester) async {
+          await pumpScreen(tester);
+          await openPage4(tester);
+          await tester.pump(ms(2600)); // Elder look in the picture
+          final page = tester.element(find.text('Easy to read, your way'));
+          expect(Theme.of(page).extension<AppPalette>(), AppPalette.standard);
+          expect(page.isElderMode, isFalse);
+        });
+
+        testWidgets('Reduce motion: the three looks stacked, still', (
+          tester,
+        ) async {
+          await pumpScreen(tester, reduceMotion: true);
+          for (var i = 0; i < 3; i++) {
+            await tester.tap(find.text('Next'));
+            await tester.pump();
+          }
+          expect(currentPage(tester), IntroPage.display);
+          final standard = tester.getCenter(find.text('Standard'));
+          final elder = tester.getCenter(find.text('Bigger text'));
+          final contrast = tester.getCenter(find.text('High contrast'));
+          // Stacked top to bottom, names lined up beside the previews.
+          expect(standard.dy, lessThan(elder.dy));
+          expect(elder.dy, lessThan(contrast.dy));
+          final start = tester.getTopLeft(find.text('Standard')).dx;
+          expect(tester.getTopLeft(find.text('Bigger text')).dx, start);
+          expect(tester.getTopLeft(find.text('High contrast')).dx, start);
+          expect(find.text('Mark as taken'), findsNWidgets(3));
+          await tester.pump(ms(1500));
+          expect(tester.binding.hasScheduledFrame, isFalse);
+        });
       });
     });
 

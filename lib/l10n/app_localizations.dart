@@ -262,6 +262,48 @@ abstract class AppLocalizations {
   /// **'Caregiver'**
   String get introArtCaregiver;
 
+  /// Intro page 4 title: the app has easy-to-read display modes (shown only, not chosen here).
+  ///
+  /// In en, this message translates to:
+  /// **'Easy to read, your way'**
+  String get introDisplayTitle;
+
+  /// Intro page 4 text.
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger text or stronger colours, so every reminder is clear to read.'**
+  String get introDisplayBody;
+
+  /// Intro page 4 animation: dose line on the sample reminder card.
+  ///
+  /// In en, this message translates to:
+  /// **'8:00 AM · 1 tablet'**
+  String get introArtDose;
+
+  /// Intro page 4 animation: button on the sample reminder card.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as taken'**
+  String get introArtMarkTaken;
+
+  /// Intro page 4 animation: label for the Standard display mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get introArtModeStandard;
+
+  /// Intro page 4 animation: label for the Elder display mode (bigger text and buttons).
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger text'**
+  String get introArtModeElder;
+
+  /// Intro page 4 animation: label for the High contrast display mode.
+  ///
+  /// In en, this message translates to:
+  /// **'High contrast'**
+  String get introArtModeContrast;
+
   /// Who is it for (onboarding) title.
   ///
   /// In en, this message translates to:

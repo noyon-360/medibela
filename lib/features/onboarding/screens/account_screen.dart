@@ -9,7 +9,7 @@ import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/l10n.dart';
 import '../../../core/utils/navigation.dart';
-import '../../widget_gallery/screens/widget_gallery_screen.dart';
+import '../../home/screens/home_screen.dart';
 import '../controller/account_controller.dart';
 import '../repo/auth_repo.dart';
 import '../widgets/onboarding_heading.dart';
@@ -218,8 +218,5 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     ..showSnackBar(SnackBar(content: Text(text)));
 
   /// Onboarding is over: nothing to go back to.
-  ///
-  /// TODO(routes): open Home when it's built; the widget gallery stands in
-  /// until then.
-  static void _openHome() => AppNav.offAll<void>(const WidgetGalleryScreen());
+  static void _openHome() => AppNav.offAll<void>(const HomeScreen());
 }

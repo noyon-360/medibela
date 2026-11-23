@@ -53,8 +53,11 @@ enum SplashNext {
 typedef StartupStep = Future<void> Function();
 
 /// Start-up work shown by the splash bar. Empty for now.
-/// TODO(startup): add the encrypted DB, saved language and alarm steps here
-/// as those services arrive. Tests override this provider.
+/// Saved settings (language, colour mode, onboarding, intro pages) are
+/// already read by `AppInitializer` before the first frame, so they are
+/// not steps here.
+/// TODO(startup): add the encrypted DB and alarm scheduling steps here as
+/// those services arrive. Tests override this provider.
 final splashStartupStepsProvider = Provider.autoDispose<List<StartupStep>>(
   (ref) => const [],
 );

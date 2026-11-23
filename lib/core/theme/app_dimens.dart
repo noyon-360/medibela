@@ -237,4 +237,29 @@ class AppIntroArt {
   static const Offset heart = Offset(120, 113);
   static const double heartCircle = 30;
   static const double heartIcon = 16;
+
+  // Intro 4 (Easy to read; not in Figma yet): mode chip at y 20 with an
+  // 18 glyph. The sample screen is built at real phone size (362, the
+  // 402 frame minus the 20 pt margins) so its text and button use the
+  // real Standard / Elder sizes, then scaled into 230 at (20, 84):
+  // 16 inset, radius 24; card 16 padding, 48 pill disc (24 icon), 56 (28)
+  // in Elder, 12 gap; border 1, 2 in High contrast.
+  // Reduce motion: three 150-wide previews stacked 12 apart, each named
+  // 12 beside it.
+  static const double displayChipTop = 20;
+  static const double displayGlyph = 18;
+  static const double displayScreenTop = 84;
+  static const double displayScreenSide = 20;
+  static const double displaySampleWidth = 362;
+  static const double displaySamplePad = 16;
+  static const double displaySampleRadius = 24;
+  static const double displayDisc = 48;
+  static const double displayDiscElder = 56;
+  static const double displayDiscIcon = 24;
+  static const double displayDiscIconElder = 28;
+  static const double displayGap = 12;
+  static const double displayBorder = 1;
+  static const double displayBorderContrast = 2;
+  static const double displayStillWidth = 150;
+  static const double displayStillGap = 12;
 }

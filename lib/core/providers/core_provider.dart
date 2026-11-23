@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../services/permission_service.dart';
+import '../services/storage_cleaner.dart';
 import '../services/tts_service.dart';
 
 /// App-wide services. Plain `Provider`s (no global singletons), so tests can
@@ -18,6 +19,11 @@ import '../services/tts_service.dart';
 /// "first run after install" check that clears old Keychain items.
 final secureStorageProvider = Provider<FlutterSecureStorage>(
   (ref) => createSecureStorage(),
+);
+
+/// Logout and "Delete all my data" for secure storage (see [StorageCleaner]).
+final storageCleanerProvider = Provider<StorageCleaner>(
+  (ref) => StorageCleaner(ref.watch(secureStorageProvider)),
 );
 
 /// OS permission prompts (notifications, exact alarms, camera, microphone).

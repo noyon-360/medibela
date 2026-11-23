@@ -9,6 +9,8 @@ import '../../features/language/controller/language_controller.dart';
 import '../../features/language/repo/language_repo.dart';
 import '../../features/onboarding/controller/onboarding_controller.dart';
 import '../../features/onboarding/repo/onboarding_repo.dart';
+import '../theme/theme_mode_repo.dart';
+import '../theme/theme_provider.dart';
 import '../utils/l10n.dart';
 import 'core_provider.dart';
 
@@ -22,11 +24,12 @@ import 'core_provider.dart';
 ///   the Language screen when not);
 /// - the intro pages already seen, so a finished user sees new / changed
 ///   intro pages after an update;
+/// - the saved colour mode, so Elder / High contrast users never see a
+///   Standard first frame;
 /// - 0–9 digits in every language ([AppDigits]);
 /// - the Noto font licence for Settings → Licences.
 ///
-/// Later: encrypted local DB, notification / alarm scheduling, and other
-/// saved settings (e.g. the colour mode).
+/// Later: encrypted local DB and notification / alarm scheduling.
 class AppInitializer {
   const AppInitializer._();
 
@@ -36,10 +39,11 @@ class AppInitializer {
     AppDigits.useNativeDigits();
 
     final storage = createSecureStorage();
-    final (savedLanguage, onboardingDone, introSeen) = await (
+    final (savedLanguage, onboardingDone, introSeen, savedThemeMode) = await (
       LanguageRepo(storage).read(),
       OnboardingRepo(storage).isDone(),
       IntroRepo(storage).readSeen(),
+      ThemeModeRepo(storage).read(),
     ).wait;
 
     return ProviderContainer(
@@ -47,6 +51,7 @@ class AppInitializer {
         savedLanguageProvider.overrideWithValue(savedLanguage),
         savedOnboardingDoneProvider.overrideWithValue(onboardingDone),
         savedIntroSeenProvider.overrideWithValue(introSeen),
+        savedThemeModeProvider.overrideWithValue(savedThemeMode),
       ],
     );
   }

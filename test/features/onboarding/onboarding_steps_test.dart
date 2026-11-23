@@ -13,6 +13,7 @@ import 'package:medibela/core/theme/app_dimens.dart';
 import 'package:medibela/core/theme/app_theme.dart';
 import 'package:medibela/core/utils/l10n.dart';
 import 'package:medibela/core/utils/navigation.dart';
+import 'package:medibela/features/home/screens/home_screen.dart';
 import 'package:medibela/features/language/controller/language_controller.dart';
 import 'package:medibela/features/language/models/app_language.dart';
 import 'package:medibela/features/onboarding/controller/account_controller.dart';
@@ -27,7 +28,6 @@ import 'package:medibela/features/onboarding/screens/permissions_screen.dart';
 import 'package:medibela/features/onboarding/screens/safety_note_screen.dart';
 import 'package:medibela/features/onboarding/screens/user_type_screen.dart';
 import 'package:medibela/features/onboarding/widgets/user_type_card.dart';
-import 'package:medibela/features/widget_gallery/screens/widget_gallery_screen.dart';
 
 /// A fake phone: [access] is what it allows now, [answers] what each
 /// system prompt returns. Records prompts and Settings visits.
@@ -894,7 +894,7 @@ void main() {
       await tester.tap(find.text('Skip, use offline'));
       await settle(tester);
       expect(await _storage.read(key: KeyConst.onboardingDone), 'true');
-      expect(find.byType(WidgetGalleryScreen), findsOneWidget);
+      expect(find.byType(HomeScreen), findsOneWidget);
       expect(find.byType(AccountScreen), findsNothing);
     });
 

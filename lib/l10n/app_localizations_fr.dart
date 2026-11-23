@@ -94,6 +94,28 @@ class AppLocalizationsFr extends AppLocalizations {
   String get introArtCaregiver => 'Aidant';
 
   @override
+  String get introDisplayTitle => 'Facile à lire, à votre façon';
+
+  @override
+  String get introDisplayBody =>
+      'Un texte plus grand ou des couleurs plus marquées, pour lire chaque rappel sans effort.';
+
+  @override
+  String get introArtDose => '8 h 00 · 1 comprimé';
+
+  @override
+  String get introArtMarkTaken => 'Marquer comme pris';
+
+  @override
+  String get introArtModeStandard => 'Standard';
+
+  @override
+  String get introArtModeElder => 'Texte plus grand';
+
+  @override
+  String get introArtModeContrast => 'Contraste élevé';
+
+  @override
   String get whoTitle => 'Qui va utiliser MediBela ?';
 
   @override

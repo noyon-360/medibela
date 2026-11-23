@@ -9,10 +9,10 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/navigation.dart';
+import '../../home/screens/home_screen.dart';
 import '../../intro/models/intro_page.dart';
 import '../../intro/screens/intro_screen.dart';
 import '../../language/screens/language_screen.dart';
-import '../../widget_gallery/screens/widget_gallery_screen.dart';
 import '../controller/splash_controller.dart';
 import '../widgets/splash_logo.dart';
 
@@ -152,11 +152,10 @@ class SplashScreen extends ConsumerWidget {
   /// Replaces the splash (nothing to go back to). AppNav handles Reduce
   /// motion.
   void _goTo(SplashNext next) {
-    // TODO(routes): Home doesn't exist yet; it opens the widget gallery.
     final Widget page = switch (next) {
       SplashNext.language => const LanguageScreen(),
       SplashNext.intro => const IntroScreen(mode: IntroMode.update),
-      SplashNext.home => const WidgetGalleryScreen(),
+      SplashNext.home => const HomeScreen(),
     };
     AppNav.off<void>(page, transition: .fade, duration: SplashTiming.exitFade);
   }
