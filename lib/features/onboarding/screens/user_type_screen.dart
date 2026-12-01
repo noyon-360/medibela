@@ -50,8 +50,9 @@ class UserTypeScreen extends ConsumerWidget {
   }
 
   Future<void> _continue(BuildContext context, WidgetRef ref) async {
+    final type = ref.read(userTypeProvider);
     await ref.read(userTypeProvider.notifier).confirm();
     if (!context.mounted) return;
-    AppNav.to<void>(const UserNameScreen());
+    AppNav.to<void>(UserNameScreen(type: type));
   }
 }

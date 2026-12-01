@@ -140,14 +140,34 @@ class AppLocalizationsHi extends AppLocalizations {
   String get whoChildBody => 'आसान खुराक, माता-पिता के नियंत्रण में';
 
   @override
-  String get nameTitle => 'हम आपको किस नाम से बुलाएँ?';
+  String get nameTitleMyself => 'हम आपको किस नाम से बुलाएँ?';
 
   @override
-  String get nameSubtitle =>
-      'हम इसे होम और रिमाइंडर में इस्तेमाल करते हैं, जैसे “नयन, आपकी दवा का समय हो गया”।';
+  String get nameTitleCaregiver => 'आप उन्हें किस नाम से बुलाते हैं?';
 
   @override
-  String get nameHint => 'आपका पहला नाम';
+  String get nameTitleChild => 'आपके बच्चे का नाम क्या है?';
+
+  @override
+  String get nameSubtitleMyself =>
+      'हम इसे होम और रिमाइंडर में इस्तेमाल करते हैं, जैसे “राहुल, आपकी दवा का समय हो गया”।';
+
+  @override
+  String get nameSubtitleCaregiver =>
+      'हम इसे होम और रिमाइंडर में इस्तेमाल करते हैं, जैसे “माँ की दवा का समय हो गया”।';
+
+  @override
+  String get nameSubtitleChild =>
+      'हम इसे होम और रिमाइंडर में इस्तेमाल करते हैं, जैसे “पीहू की दवा का समय हो गया”।';
+
+  @override
+  String get nameHintMyself => 'आपका पहला नाम';
+
+  @override
+  String get nameHintCaregiver => 'उनका नाम';
+
+  @override
+  String get nameHintChild => 'बच्चे का पहला नाम';
 
   @override
   String get nameNote =>

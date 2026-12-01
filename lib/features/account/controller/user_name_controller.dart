@@ -9,9 +9,11 @@ import '../repo/profile_repo.dart';
 /// It is the value at start-up only; use [userNameProvider].
 final savedUserNameProvider = Provider<String?>((ref) => null);
 
-/// What the app calls the user ("4b Your name"): Home greeting, reminders
-/// ("Time for your medicine, Noyon"), Account. Null = no name saved; show
-/// the text without a name.
+/// The name of the person taking the medicines ("4b Your name"): the user
+/// ("For myself"), or the person they care for / their child. Shown on
+/// Home, in reminders ("Time for your medicine, Sarah" / "Time for Mum's
+/// medicine") and in Account. Null = no name saved; show the text without
+/// a name.
 ///
 /// App-wide and long-lived, so NOT autoDispose. The state is a single
 /// value, so no State class is needed (like `themeModeProvider`).

@@ -139,14 +139,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whoChildBody => 'Simple dosing with a parent-controlled view';
 
   @override
-  String get nameTitle => 'What should we call you?';
+  String get nameTitleMyself => 'What should we call you?';
 
   @override
-  String get nameSubtitle =>
-      'We use it on Home and in reminders, like “Time for your medicine, Noyon”.';
+  String get nameTitleCaregiver => 'What do you call them?';
 
   @override
-  String get nameHint => 'Your first name';
+  String get nameTitleChild => 'What\'s your child\'s name?';
+
+  @override
+  String get nameSubtitleMyself =>
+      'We use it on Home and in reminders, like “Time for your medicine, Sarah”.';
+
+  @override
+  String get nameSubtitleCaregiver =>
+      'We use it on Home and in reminders, like “Time for Mum\'s medicine”.';
+
+  @override
+  String get nameSubtitleChild =>
+      'We use it on Home and in reminders, like “Time for Mia\'s medicine”.';
+
+  @override
+  String get nameHintMyself => 'Your first name';
+
+  @override
+  String get nameHintCaregiver => 'Their name';
+
+  @override
+  String get nameHintChild => 'Your child\'s first name';
 
   @override
   String get nameNote =>

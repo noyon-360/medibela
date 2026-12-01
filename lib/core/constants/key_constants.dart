@@ -35,8 +35,9 @@ class KeyConst {
   /// (onboarding "7 Choose assistant"). Used by `OnboardingRepo`.
   static const assistantVoice = 'assistant_voice';
 
-  /// What the app calls the person using this phone (onboarding "4b Your
-  /// name", editable in Account). Shown on Home and in reminders. Local
+  /// The name of the person taking the medicines: the user, or the person
+  /// they care for / their child (onboarding "4b Your name", editable in
+  /// Account). Shown on Home and in reminders. Local
   /// only, separate from the API account's [firstName], so it works
   /// offline and survives logout. Used by `ProfileRepo`.
   static const displayName = 'display_name';

@@ -141,14 +141,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des prises simples, avec un affichage contrôlé par les parents';
 
   @override
-  String get nameTitle => 'Comment vous appeler ?';
+  String get nameTitleMyself => 'Comment vous appeler ?';
 
   @override
-  String get nameSubtitle =>
-      'Nous l’utilisons sur l’accueil et dans les rappels, comme « C’est l’heure de votre médicament, Noyon ».';
+  String get nameTitleCaregiver => 'Comment l’appelez-vous ?';
 
   @override
-  String get nameHint => 'Votre prénom';
+  String get nameTitleChild => 'Quel est le prénom de votre enfant ?';
+
+  @override
+  String get nameSubtitleMyself =>
+      'Nous l’utilisons sur l’accueil et dans les rappels, comme « C’est l’heure de votre médicament, Marie ».';
+
+  @override
+  String get nameSubtitleCaregiver =>
+      'Nous l’utilisons sur l’accueil et dans les rappels, comme « C’est l’heure du médicament de Maman ».';
+
+  @override
+  String get nameSubtitleChild =>
+      'Nous l’utilisons sur l’accueil et dans les rappels, comme « C’est l’heure du médicament de Léo ».';
+
+  @override
+  String get nameHintMyself => 'Votre prénom';
+
+  @override
+  String get nameHintCaregiver => 'Son prénom';
+
+  @override
+  String get nameHintChild => 'Prénom de votre enfant';
 
   @override
   String get nameNote =>

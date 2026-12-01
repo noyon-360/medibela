@@ -140,14 +140,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whoChildBody => 'جرعات بسيطة مع عرض يتحكم فيه الوالدان';
 
   @override
-  String get nameTitle => 'بماذا نناديك؟';
+  String get nameTitleMyself => 'بماذا نناديك؟';
 
   @override
-  String get nameSubtitle =>
-      'نستخدمه في الشاشة الرئيسية وفي التذكيرات، مثل «حان وقت دوائك يا نويون».';
+  String get nameTitleCaregiver => 'بماذا تنادي من ترعاه؟';
 
   @override
-  String get nameHint => 'اسمك الأول';
+  String get nameTitleChild => 'ما اسم طفلك؟';
+
+  @override
+  String get nameSubtitleMyself =>
+      'نستخدمه في الشاشة الرئيسية وفي التذكيرات، مثل «حان وقت دوائك يا سارة».';
+
+  @override
+  String get nameSubtitleCaregiver =>
+      'نستخدمه في الشاشة الرئيسية وفي التذكيرات، مثل «حان وقت دواء أمي».';
+
+  @override
+  String get nameSubtitleChild =>
+      'نستخدمه في الشاشة الرئيسية وفي التذكيرات، مثل «حان وقت دواء نور».';
+
+  @override
+  String get nameHintMyself => 'اسمك الأول';
+
+  @override
+  String get nameHintCaregiver => 'اسم من ترعاه';
+
+  @override
+  String get nameHintChild => 'الاسم الأول لطفلك';
 
   @override
   String get nameNote =>

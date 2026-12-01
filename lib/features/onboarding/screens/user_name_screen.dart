@@ -11,15 +11,24 @@ import '../../../core/utils/l10n.dart';
 import '../../../core/utils/navigation.dart';
 import '../../account/controller/user_name_controller.dart';
 import '../../account/repo/profile_repo.dart';
+import '../models/user_type.dart';
 import '../widgets/onboarding_heading.dart';
 import 'permissions_screen.dart';
 
-/// Onboarding step 4b: the name the app calls the user. Figma "4b Your
-/// name" (197:3000).
+/// Onboarding step 4b: the name of the person taking the medicines.
+/// Figma "4b Your name" (197:3000, the "For myself" version).
 ///
-/// Title → subtitle → "Your first name" field (user icon) → note "It stays
-/// on this phone" (Text/Caption, `text/secondary`) → fixed Continue bar.
-/// Items are 12 apart. The name is required ([NameValidator]).
+/// Title → subtitle → name field (user icon) → note "It stays on this
+/// phone" (Text/Caption, `text/secondary`) → fixed Continue bar. Items are
+/// 12 apart. The name is required ([NameValidator]).
+///
+/// The title, the example reminder in the subtitle and the hint follow
+/// [type] ("4 Who is it for"):
+///   myself    → "What should we call you?"  "…your medicine, Sarah"
+///   caregiver → "What do you call them?"     "…Mum's medicine"
+///   child     → "What's your child's name?"  "…Mia's medicine"
+/// Each example is a whole translated sentence (the grammar changes per
+/// case in Bangla, Hindi and Arabic), not a `{name}` placeholder.
 ///
 /// State: [userNameProvider] (app-wide, keep-alive): Home, reminders and
 /// Account watch it. The field starts with the saved name, so Back from
@@ -29,7 +38,10 @@ import 'permissions_screen.dart';
 /// `ConsumerStatefulWidget` only to own the form key and the
 /// [TextEditingController] (no setState).
 class UserNameScreen extends ConsumerStatefulWidget {
-  const UserNameScreen({super.key});
+  const UserNameScreen({super.key, required this.type});
+
+  /// Who the app is for, chosen on the previous step.
+  final UserType type;
 
   @override
   ConsumerState<UserNameScreen> createState() => _UserNameScreenState();
@@ -62,6 +74,23 @@ class _UserNameScreenState extends ConsumerState<UserNameScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final elder = context.isElderMode;
+    final (title, subtitle, hint) = switch (widget.type) {
+      UserType.myself => (
+        l10n.nameTitleMyself,
+        l10n.nameSubtitleMyself,
+        l10n.nameHintMyself,
+      ),
+      UserType.caregiver => (
+        l10n.nameTitleCaregiver,
+        l10n.nameSubtitleCaregiver,
+        l10n.nameHintCaregiver,
+      ),
+      UserType.child => (
+        l10n.nameTitleChild,
+        l10n.nameSubtitleChild,
+        l10n.nameHintChild,
+      ),
+    };
 
     return AppScaffold(
       bottomBar: BottomActionBar(
@@ -77,19 +106,20 @@ class _UserNameScreenState extends ConsumerState<UserNameScreen> {
             bottom: AppSpacing.lg,
           ),
           children: [
-            OnboardingHeading(
-              title: l10n.nameTitle,
-              subtitle: l10n.nameSubtitle,
-            ),
+            OnboardingHeading(title: title, subtitle: subtitle),
             const SizedBox(height: AppSpacing.sm),
             AppTextField(
               controller: _name,
-              hint: l10n.nameHint,
+              hint: hint,
               prefixIcon: AppAssets.icons.user,
               keyboardType: TextInputType.name,
               textCapitalization: TextCapitalization.words,
               textInputAction: TextInputAction.done,
-              autofillHints: const [AutofillHints.givenName],
+              // Only for "For myself": otherwise the phone would suggest
+              // the owner's name for their mum or child.
+              autofillHints: widget.type == UserType.myself
+                  ? const [AutofillHints.givenName]
+                  : null,
               inputFormatters: [
                 LengthLimitingTextInputFormatter(NameValidator.maxLength),
               ],

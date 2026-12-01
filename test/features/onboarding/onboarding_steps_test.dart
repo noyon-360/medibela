@@ -770,15 +770,24 @@ void main() {
       await tester.tap(find.text('Continue'));
       await settle(tester);
       expect(await _storage.read(key: KeyConst.userType), 'child');
-      expect(find.byType(UserNameScreen), findsOneWidget);
+      final next = tester.widget<UserNameScreen>(find.byType(UserNameScreen));
+      expect(next.type, UserType.child);
     });
 
     testWidgets('4b Your name: required, Continue saves and goes on', (
       tester,
     ) async {
-      await pump(tester, const UserNameScreen());
+      await pump(tester, const UserNameScreen(type: UserType.myself));
 
       expect(find.text('What should we call you?'), findsOneWidget);
+      expect(
+        find.text(
+          'We use it on Home and in reminders, like '
+          '“Time for your medicine, Sarah”.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Your first name'), findsOneWidget);
       expect(
         find.text(
           'You can change this later in Account. It stays on this phone.',
@@ -808,8 +817,38 @@ void main() {
 
     testWidgets('4b Your name: starts with the saved name', (tester) async {
       await _storage.write(key: KeyConst.displayName, value: 'Aria');
-      await pump(tester, const UserNameScreen(), savedName: 'Aria');
+      await pump(
+        tester,
+        const UserNameScreen(type: UserType.myself),
+        savedName: 'Aria',
+      );
       expect(find.text('Aria'), findsOneWidget);
+    });
+
+    testWidgets('4b Your name: caregiver and child talk about them', (
+      tester,
+    ) async {
+      await pump(tester, const UserNameScreen(type: UserType.caregiver));
+      expect(find.text('What do you call them?'), findsOneWidget);
+      expect(
+        find.text(
+          'We use it on Home and in reminders, like '
+          '“Time for Mum\'s medicine”.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Their name'), findsOneWidget);
+
+      await pump(tester, const UserNameScreen(type: UserType.child));
+      expect(find.text("What's your child's name?"), findsOneWidget);
+      expect(
+        find.text(
+          'We use it on Home and in reminders, like '
+          '“Time for Mia\'s medicine”.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text("Your child's first name"), findsOneWidget);
     });
 
     bool switchOn(WidgetTester tester, String title) => tester
@@ -1034,7 +1073,9 @@ void main() {
     // phone, High contrast, and Arabic (RTL). No overflow allowed.
     const screens = <String, Widget>{
       'who': UserTypeScreen(),
-      'name': UserNameScreen(),
+      'name (myself)': UserNameScreen(type: UserType.myself),
+      'name (caregiver)': UserNameScreen(type: UserType.caregiver),
+      'name (child)': UserNameScreen(type: UserType.child),
       'permissions': PermissionsScreen(),
       'safety': SafetyNoteScreen(),
       'assistant': AssistantScreen(),

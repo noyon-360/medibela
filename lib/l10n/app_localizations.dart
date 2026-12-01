@@ -352,23 +352,59 @@ abstract class AppLocalizations {
   /// **'Simple dosing with a parent-controlled view'**
   String get whoChildBody;
 
-  /// Your name (onboarding 4b) title.
+  /// Your name (onboarding 4b), 'For myself' chosen: title.
   ///
   /// In en, this message translates to:
   /// **'What should we call you?'**
-  String get nameTitle;
+  String get nameTitleMyself;
 
-  /// Your name: text under the title. Keep the example greeting.
+  /// Your name (onboarding 4b), 'For someone I care for' chosen: title.
   ///
   /// In en, this message translates to:
-  /// **'We use it on Home and in reminders, like “Time for your medicine, Noyon”.'**
-  String get nameSubtitle;
+  /// **'What do you call them?'**
+  String get nameTitleCaregiver;
 
-  /// Your name: placeholder in the first-name field.
+  /// Your name (onboarding 4b), 'For my child' chosen: title.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s your child\'s name?'**
+  String get nameTitleChild;
+
+  /// Your name (onboarding 4b), 'For myself' chosen: text under the title, with an example reminder (keep a common local name).
+  ///
+  /// In en, this message translates to:
+  /// **'We use it on Home and in reminders, like “Time for your medicine, Sarah”.'**
+  String get nameSubtitleMyself;
+
+  /// Your name (onboarding 4b), 'For someone I care for' chosen: text under the title, with an example reminder (keep a common local name).
+  ///
+  /// In en, this message translates to:
+  /// **'We use it on Home and in reminders, like “Time for Mum\'s medicine”.'**
+  String get nameSubtitleCaregiver;
+
+  /// Your name (onboarding 4b), 'For my child' chosen: text under the title, with an example reminder (keep a common local name).
+  ///
+  /// In en, this message translates to:
+  /// **'We use it on Home and in reminders, like “Time for Mia\'s medicine”.'**
+  String get nameSubtitleChild;
+
+  /// Your name (onboarding 4b), 'For myself' chosen: placeholder in the name field.
   ///
   /// In en, this message translates to:
   /// **'Your first name'**
-  String get nameHint;
+  String get nameHintMyself;
+
+  /// Your name (onboarding 4b), 'For someone I care for' chosen: placeholder in the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Their name'**
+  String get nameHintCaregiver;
+
+  /// Your name (onboarding 4b), 'For my child' chosen: placeholder in the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Your child\'s first name'**
+  String get nameHintChild;
 
   /// Your name: small note under the field.
   ///

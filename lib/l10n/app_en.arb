@@ -175,17 +175,41 @@
   "@whoChildBody": {
     "description": "Who is it for: card 3 text. The app never calculates doses; doses come from a clinician."
   },
-  "nameTitle": "What should we call you?",
-  "@nameTitle": {
-    "description": "Your name (onboarding 4b) title."
+  "nameTitleMyself": "What should we call you?",
+  "@nameTitleMyself": {
+    "description": "Your name (onboarding 4b), 'For myself' chosen: title."
   },
-  "nameSubtitle": "We use it on Home and in reminders, like “Time for your medicine, Noyon”.",
-  "@nameSubtitle": {
-    "description": "Your name: text under the title. Keep the example greeting."
+  "nameTitleCaregiver": "What do you call them?",
+  "@nameTitleCaregiver": {
+    "description": "Your name (onboarding 4b), 'For someone I care for' chosen: title."
   },
-  "nameHint": "Your first name",
-  "@nameHint": {
-    "description": "Your name: placeholder in the first-name field."
+  "nameTitleChild": "What's your child's name?",
+  "@nameTitleChild": {
+    "description": "Your name (onboarding 4b), 'For my child' chosen: title."
+  },
+  "nameSubtitleMyself": "We use it on Home and in reminders, like “Time for your medicine, Sarah”.",
+  "@nameSubtitleMyself": {
+    "description": "Your name (onboarding 4b), 'For myself' chosen: text under the title, with an example reminder (keep a common local name)."
+  },
+  "nameSubtitleCaregiver": "We use it on Home and in reminders, like “Time for Mum's medicine”.",
+  "@nameSubtitleCaregiver": {
+    "description": "Your name (onboarding 4b), 'For someone I care for' chosen: text under the title, with an example reminder (keep a common local name)."
+  },
+  "nameSubtitleChild": "We use it on Home and in reminders, like “Time for Mia's medicine”.",
+  "@nameSubtitleChild": {
+    "description": "Your name (onboarding 4b), 'For my child' chosen: text under the title, with an example reminder (keep a common local name)."
+  },
+  "nameHintMyself": "Your first name",
+  "@nameHintMyself": {
+    "description": "Your name (onboarding 4b), 'For myself' chosen: placeholder in the name field."
+  },
+  "nameHintCaregiver": "Their name",
+  "@nameHintCaregiver": {
+    "description": "Your name (onboarding 4b), 'For someone I care for' chosen: placeholder in the name field."
+  },
+  "nameHintChild": "Your child's first name",
+  "@nameHintChild": {
+    "description": "Your name (onboarding 4b), 'For my child' chosen: placeholder in the name field."
   },
   "nameNote": "You can change this later in Account. It stays on this phone.",
   "@nameNote": {

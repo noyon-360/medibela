@@ -141,14 +141,34 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dosis sencillas con una vista controlada por los padres';
 
   @override
-  String get nameTitle => '¿Cómo te llamamos?';
+  String get nameTitleMyself => '¿Cómo te llamamos?';
 
   @override
-  String get nameSubtitle =>
-      'Lo usamos en Inicio y en los recordatorios, como “Hora de tu medicina, Noyon”.';
+  String get nameTitleCaregiver => '¿Cómo le llamas?';
 
   @override
-  String get nameHint => 'Tu nombre';
+  String get nameTitleChild => '¿Cómo se llama tu hijo o hija?';
+
+  @override
+  String get nameSubtitleMyself =>
+      'Lo usamos en Inicio y en los recordatorios, como “Hora de tu medicina, Ana”.';
+
+  @override
+  String get nameSubtitleCaregiver =>
+      'Lo usamos en Inicio y en los recordatorios, como “Hora de la medicina de mamá”.';
+
+  @override
+  String get nameSubtitleChild =>
+      'Lo usamos en Inicio y en los recordatorios, como “Hora de la medicina de Sofi”.';
+
+  @override
+  String get nameHintMyself => 'Tu nombre';
+
+  @override
+  String get nameHintCaregiver => 'Su nombre';
+
+  @override
+  String get nameHintChild => 'Nombre de tu hijo o hija';
 
   @override
   String get nameNote =>
