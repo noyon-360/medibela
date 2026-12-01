@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/account/controller/user_name_controller.dart';
+import '../../features/account/repo/profile_repo.dart';
 import '../../features/intro/controller/intro_controller.dart';
 import '../../features/intro/repo/intro_repo.dart';
 import '../../features/language/controller/language_controller.dart';
@@ -26,6 +28,8 @@ import 'core_provider.dart';
 ///   intro pages after an update;
 /// - the saved colour mode, so Elder / High contrast users never see a
 ///   Standard first frame;
+/// - the user's name ("4b Your name"), so Home greets them by name from
+///   the first frame;
 /// - 0–9 digits in every language ([AppDigits]);
 /// - the Noto font licence for Settings → Licences.
 ///
@@ -39,11 +43,18 @@ class AppInitializer {
     AppDigits.useNativeDigits();
 
     final storage = createSecureStorage();
-    final (savedLanguage, onboardingDone, introSeen, savedThemeMode) = await (
+    final (
+      savedLanguage,
+      onboardingDone,
+      introSeen,
+      savedThemeMode,
+      savedUserName,
+    ) = await (
       LanguageRepo(storage).read(),
       OnboardingRepo(storage).isDone(),
       IntroRepo(storage).readSeen(),
       ThemeModeRepo(storage).read(),
+      ProfileRepo(storage).readName(),
     ).wait;
 
     return ProviderContainer(
@@ -52,6 +63,7 @@ class AppInitializer {
         savedOnboardingDoneProvider.overrideWithValue(onboardingDone),
         savedIntroSeenProvider.overrideWithValue(introSeen),
         savedThemeModeProvider.overrideWithValue(savedThemeMode),
+        savedUserNameProvider.overrideWithValue(savedUserName),
       ],
     );
   }

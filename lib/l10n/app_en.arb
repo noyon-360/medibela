@@ -175,6 +175,30 @@
   "@whoChildBody": {
     "description": "Who is it for: card 3 text. The app never calculates doses; doses come from a clinician."
   },
+  "nameTitle": "What should we call you?",
+  "@nameTitle": {
+    "description": "Your name (onboarding 4b) title."
+  },
+  "nameSubtitle": "We use it on Home and in reminders, like “Time for your medicine, Noyon”.",
+  "@nameSubtitle": {
+    "description": "Your name: text under the title. Keep the example greeting."
+  },
+  "nameHint": "Your first name",
+  "@nameHint": {
+    "description": "Your name: placeholder in the first-name field."
+  },
+  "nameNote": "You can change this later in Account. It stays on this phone.",
+  "@nameNote": {
+    "description": "Your name: small note under the field."
+  },
+  "nameRequired": "Please enter your name",
+  "@nameRequired": {
+    "description": "Your name: error when the field is empty."
+  },
+  "nameInvalid": "Use letters only",
+  "@nameInvalid": {
+    "description": "Your name: error when the name has no letters or has symbols."
+  },
   "permissionsTitle": "Allow what reminders need",
   "@permissionsTitle": {
     "description": "Permissions (onboarding) title."

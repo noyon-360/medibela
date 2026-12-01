@@ -141,6 +141,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Des prises simples, avec un affichage contrôlé par les parents';
 
   @override
+  String get nameTitle => 'Comment vous appeler ?';
+
+  @override
+  String get nameSubtitle =>
+      'Nous l’utilisons sur l’accueil et dans les rappels, comme « C’est l’heure de votre médicament, Noyon ».';
+
+  @override
+  String get nameHint => 'Votre prénom';
+
+  @override
+  String get nameNote =>
+      'Vous pourrez le modifier plus tard dans Compte. Il reste sur ce téléphone.';
+
+  @override
+  String get nameRequired => 'Saisissez votre prénom';
+
+  @override
+  String get nameInvalid => 'Utilisez uniquement des lettres';
+
+  @override
   String get permissionsTitle => 'Autorisez ce dont les rappels ont besoin';
 
   @override

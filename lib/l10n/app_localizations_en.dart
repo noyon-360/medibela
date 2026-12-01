@@ -139,6 +139,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whoChildBody => 'Simple dosing with a parent-controlled view';
 
   @override
+  String get nameTitle => 'What should we call you?';
+
+  @override
+  String get nameSubtitle =>
+      'We use it on Home and in reminders, like “Time for your medicine, Noyon”.';
+
+  @override
+  String get nameHint => 'Your first name';
+
+  @override
+  String get nameNote =>
+      'You can change this later in Account. It stays on this phone.';
+
+  @override
+  String get nameRequired => 'Please enter your name';
+
+  @override
+  String get nameInvalid => 'Use letters only';
+
+  @override
   String get permissionsTitle => 'Allow what reminders need';
 
   @override

@@ -35,6 +35,12 @@ class KeyConst {
   /// (onboarding "7 Choose assistant"). Used by `OnboardingRepo`.
   static const assistantVoice = 'assistant_voice';
 
+  /// What the app calls the person using this phone (onboarding "4b Your
+  /// name", editable in Account). Shown on Home and in reminders. Local
+  /// only, separate from the API account's [firstName], so it works
+  /// offline and survives logout. Used by `ProfileRepo`.
+  static const displayName = 'display_name';
+
   /// The intro pages the user has seen: JSON `{"<page id>": <version>}`,
   /// e.g. `{"reminders":1,"scan":2}`. Only page ids and numbers. A new or
   /// changed page (`IntroPage.version`) shows again after an update.
@@ -91,6 +97,7 @@ class KeyConst {
     introSeen,
     userType,
     assistantVoice,
+    displayName,
     colourMode,
   ];
 

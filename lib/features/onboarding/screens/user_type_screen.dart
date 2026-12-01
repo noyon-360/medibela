@@ -9,7 +9,7 @@ import '../controller/user_type_controller.dart';
 import '../models/user_type.dart';
 import '../widgets/onboarding_heading.dart';
 import '../widgets/user_type_card.dart';
-import 'permissions_screen.dart';
+import 'user_name_screen.dart';
 
 /// Onboarding step 4: who will use the app. Figma "4 Who is it for"
 /// (29:318).
@@ -20,7 +20,7 @@ import 'permissions_screen.dart';
 /// State: [userTypeProvider] (autoDispose, a single enum). Each card
 /// watches only its own "selected" flag; the screen itself watches
 /// nothing, so a tap never rebuilds the layout. Continue saves the choice
-/// (secure storage), then opens Permissions (pushed, so Back returns here).
+/// (secure storage), then opens Your name (pushed, so Back returns here).
 class UserTypeScreen extends ConsumerWidget {
   const UserTypeScreen({super.key});
 
@@ -52,6 +52,6 @@ class UserTypeScreen extends ConsumerWidget {
   Future<void> _continue(BuildContext context, WidgetRef ref) async {
     await ref.read(userTypeProvider.notifier).confirm();
     if (!context.mounted) return;
-    AppNav.to<void>(const PermissionsScreen());
+    AppNav.to<void>(const UserNameScreen());
   }
 }

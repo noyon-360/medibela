@@ -352,6 +352,42 @@ abstract class AppLocalizations {
   /// **'Simple dosing with a parent-controlled view'**
   String get whoChildBody;
 
+  /// Your name (onboarding 4b) title.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get nameTitle;
+
+  /// Your name: text under the title. Keep the example greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'We use it on Home and in reminders, like “Time for your medicine, Noyon”.'**
+  String get nameSubtitle;
+
+  /// Your name: placeholder in the first-name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first name'**
+  String get nameHint;
+
+  /// Your name: small note under the field.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later in Account. It stays on this phone.'**
+  String get nameNote;
+
+  /// Your name: error when the field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name'**
+  String get nameRequired;
+
+  /// Your name: error when the name has no letters or has symbols.
+  ///
+  /// In en, this message translates to:
+  /// **'Use letters only'**
+  String get nameInvalid;
+
   /// Permissions (onboarding) title.
   ///
   /// In en, this message translates to:

@@ -141,6 +141,26 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dosis sencillas con una vista controlada por los padres';
 
   @override
+  String get nameTitle => '¿Cómo te llamamos?';
+
+  @override
+  String get nameSubtitle =>
+      'Lo usamos en Inicio y en los recordatorios, como “Hora de tu medicina, Noyon”.';
+
+  @override
+  String get nameHint => 'Tu nombre';
+
+  @override
+  String get nameNote =>
+      'Puedes cambiarlo luego en Cuenta. Se queda en este teléfono.';
+
+  @override
+  String get nameRequired => 'Escribe tu nombre';
+
+  @override
+  String get nameInvalid => 'Usa solo letras';
+
+  @override
   String get permissionsTitle => 'Permite lo que necesitan los recordatorios';
 
   @override

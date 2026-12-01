@@ -32,7 +32,11 @@ void main() {
   );
 
   test('onboarding answers are device settings', () {
-    for (final key in [KeyConst.userType, KeyConst.assistantVoice]) {
+    for (final key in [
+      KeyConst.userType,
+      KeyConst.assistantVoice,
+      KeyConst.displayName,
+    ]) {
       expect(KeyConst.settings, contains(key));
       expect(KeyConst.userData, isNot(contains(key)));
       expect(KeyConst.all, contains(key));

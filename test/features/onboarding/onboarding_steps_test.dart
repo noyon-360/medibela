@@ -13,6 +13,8 @@ import 'package:medibela/core/theme/app_dimens.dart';
 import 'package:medibela/core/theme/app_theme.dart';
 import 'package:medibela/core/utils/l10n.dart';
 import 'package:medibela/core/utils/navigation.dart';
+import 'package:medibela/features/account/controller/user_name_controller.dart';
+import 'package:medibela/features/account/repo/profile_repo.dart';
 import 'package:medibela/features/home/screens/home_screen.dart';
 import 'package:medibela/features/language/controller/language_controller.dart';
 import 'package:medibela/features/language/models/app_language.dart';
@@ -26,6 +28,7 @@ import 'package:medibela/features/onboarding/screens/account_screen.dart';
 import 'package:medibela/features/onboarding/screens/assistant_screen.dart';
 import 'package:medibela/features/onboarding/screens/permissions_screen.dart';
 import 'package:medibela/features/onboarding/screens/safety_note_screen.dart';
+import 'package:medibela/features/onboarding/screens/user_name_screen.dart';
 import 'package:medibela/features/onboarding/screens/user_type_screen.dart';
 import 'package:medibela/features/onboarding/widgets/user_type_card.dart';
 
@@ -152,6 +155,73 @@ void main() {
       expect(sub.read(), UserType.caregiver);
       await container.read(userTypeProvider.notifier).confirm();
       expect(await _storage.read(key: KeyConst.userType), 'caregiver');
+    });
+  });
+
+  group('NameValidator', () {
+    test('any script; letters, marks, joiners and name punctuation', () {
+      for (final name in [
+        'Noyon',
+        'Mary-Jane',
+        "O'Neil",
+        'Md. Rahim',
+        'নয়ন',
+        'র\u200D্যাব', // ZWJ kept (Bangla)
+        'नयन',
+        'محمد',
+        'José',
+      ]) {
+        expect(NameValidator.check(name), isNull, reason: name);
+      }
+    });
+
+    test('required, letters only, max length', () {
+      expect(NameValidator.check(null), NameError.required);
+      expect(NameValidator.check('   '), NameError.required);
+      expect(NameValidator.check('--'), NameError.invalid);
+      expect(NameValidator.check('<script>'), NameError.invalid);
+      expect(NameValidator.check('Noyon1'), NameError.invalid);
+      expect(NameValidator.check('a' * NameValidator.maxLength), isNull);
+      expect(
+        NameValidator.check('a' * (NameValidator.maxLength + 1)),
+        NameError.invalid,
+      );
+    });
+
+    test('clean: trims, merges spaces, drops controls and bidi overrides', () {
+      expect(NameValidator.clean('  Noyon \n  Ahmed '), 'Noyon Ahmed');
+      expect(NameValidator.clean('\u202ENoyon\u2066\u0000'), 'Noyon');
+      expect(NameValidator.clean(null), '');
+    });
+  });
+
+  group('ProfileRepo / UserNameController', () {
+    test('saves the cleaned name; read checks it again', () async {
+      const repo = ProfileRepo(_storage);
+      expect(await repo.readName(), isNull);
+      await repo.saveName('  Noyon  ');
+      expect(await _storage.read(key: KeyConst.displayName), 'Noyon');
+      expect(await repo.readName(), 'Noyon');
+
+      // Tampered value → no name.
+      await _storage.write(key: KeyConst.displayName, value: '<img src=x>');
+      expect(await repo.readName(), isNull);
+    });
+
+    test('starts with the saved name; save and clear', () async {
+      final container = ProviderContainer(
+        overrides: [savedUserNameProvider.overrideWithValue('Aria')],
+      );
+      addTearDown(container.dispose);
+
+      expect(container.read(userNameProvider), 'Aria');
+      await container.read(userNameProvider.notifier).save(' Rohan ');
+      expect(container.read(userNameProvider), 'Rohan');
+      expect(await _storage.read(key: KeyConst.displayName), 'Rohan');
+
+      await container.read(userNameProvider.notifier).clear();
+      expect(container.read(userNameProvider), isNull);
+      expect(await _storage.read(key: KeyConst.displayName), isNull);
     });
   });
 
@@ -620,6 +690,7 @@ void main() {
       double textScale = 1,
       Size size = const Size(402, 874),
       Map<AppPermission, PermissionAccess>? access,
+      String? savedName,
     }) async {
       permissions = FakePermissionService(access: access);
       tts = FakeTtsService();
@@ -631,6 +702,7 @@ void main() {
         ProviderScope(
           overrides: [
             savedLanguageProvider.overrideWithValue(language),
+            savedUserNameProvider.overrideWithValue(savedName),
             permissionServiceProvider.overrideWithValue(permissions),
             ttsServiceProvider.overrideWithValue(tts),
           ],
@@ -698,7 +770,46 @@ void main() {
       await tester.tap(find.text('Continue'));
       await settle(tester);
       expect(await _storage.read(key: KeyConst.userType), 'child');
+      expect(find.byType(UserNameScreen), findsOneWidget);
+    });
+
+    testWidgets('4b Your name: required, Continue saves and goes on', (
+      tester,
+    ) async {
+      await pump(tester, const UserNameScreen());
+
+      expect(find.text('What should we call you?'), findsOneWidget);
+      expect(
+        find.text(
+          'You can change this later in Account. It stays on this phone.',
+        ),
+        findsOneWidget,
+      );
+
+      // Empty → error, nothing saved, still here.
+      await tester.tap(find.text('Continue'));
+      await settle(tester);
+      expect(find.text('Please enter your name'), findsOneWidget);
+      expect(find.byType(PermissionsScreen), findsNothing);
+      expect(await _storage.read(key: KeyConst.displayName), isNull);
+
+      // Symbols only → error.
+      await tester.enterText(find.byType(TextField), '<b>!!');
+      await tester.pump();
+      expect(find.text('Use letters only'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), '  Noyon   Ahmed ');
+      await tester.pump();
+      await tester.tap(find.text('Continue'));
+      await settle(tester);
+      expect(await _storage.read(key: KeyConst.displayName), 'Noyon Ahmed');
       expect(find.byType(PermissionsScreen), findsOneWidget);
+    });
+
+    testWidgets('4b Your name: starts with the saved name', (tester) async {
+      await _storage.write(key: KeyConst.displayName, value: 'Aria');
+      await pump(tester, const UserNameScreen(), savedName: 'Aria');
+      expect(find.text('Aria'), findsOneWidget);
     });
 
     bool switchOn(WidgetTester tester, String title) => tester
@@ -923,6 +1034,7 @@ void main() {
     // phone, High contrast, and Arabic (RTL). No overflow allowed.
     const screens = <String, Widget>{
       'who': UserTypeScreen(),
+      'name': UserNameScreen(),
       'permissions': PermissionsScreen(),
       'safety': SafetyNoteScreen(),
       'assistant': AssistantScreen(),

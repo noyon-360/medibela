@@ -14,7 +14,7 @@ import '../../utils/app_svg.dart';
 /// padding 16 / 14, icon 20 → 12px gap → Text/Body (16 Regular),
 /// placeholder `text/secondary`.
 /// Optional label: Text/Label (14 Medium) → 8px gap → field.
-/// Used on: Account, Add · Scan result (edit fields), Add record,
+/// Used on: Your name, Account, Add · Scan result (edit fields), Add record,
 /// Edit emergency card, Caregiver · Invite, Checkout (address).
 ///
 /// The validation error renders as a plain flush-left [Text] below the
@@ -30,6 +30,7 @@ class AppTextField extends StatefulWidget {
     this.isPassword = false,
     this.keyboardType,
     this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
     this.maxLines = 1,
     this.minLines,
     this.validator,
@@ -55,6 +56,9 @@ class AppTextField extends StatefulWidget {
   final bool isPassword;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
+
+  /// e.g. [TextCapitalization.words] for names (Your name).
+  final TextCapitalization textCapitalization;
 
   /// Use > 1 for multiline fields (Add record "Notes").
   final int maxLines;
@@ -157,6 +161,7 @@ class _AppTextFieldState extends State<AppTextField> {
                     ? .visiblePassword
                     : (widget.keyboardType ?? (multiline ? .multiline : .text)),
                 textInputAction: widget.textInputAction,
+                textCapitalization: widget.textCapitalization,
                 maxLines: widget.isPassword ? 1 : widget.maxLines,
                 minLines: widget.minLines,
                 onChanged: (value) {

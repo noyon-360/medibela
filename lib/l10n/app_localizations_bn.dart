@@ -140,6 +140,26 @@ class AppLocalizationsBn extends AppLocalizations {
   String get whoChildBody => 'সহজ ডোজ, অভিভাবকের নিয়ন্ত্রণে';
 
   @override
+  String get nameTitle => 'আপনাকে কী নামে ডাকব?';
+
+  @override
+  String get nameSubtitle =>
+      'হোম স্ক্রিনে আর রিমাইন্ডারে এটি ব্যবহার করি, যেমন “নয়ন, আপনার ওষুধের সময় হয়েছে”।';
+
+  @override
+  String get nameHint => 'আপনার নাম';
+
+  @override
+  String get nameNote =>
+      'পরে অ্যাকাউন্ট থেকে বদলাতে পারবেন। এটি শুধু এই ফোনেই থাকে।';
+
+  @override
+  String get nameRequired => 'আপনার নাম লিখুন';
+
+  @override
+  String get nameInvalid => 'শুধু অক্ষর ব্যবহার করুন';
+
+  @override
   String get permissionsTitle => 'রিমাইন্ডারের যা দরকার, তা চালু করুন';
 
   @override

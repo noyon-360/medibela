@@ -140,6 +140,26 @@ class AppLocalizationsHi extends AppLocalizations {
   String get whoChildBody => 'आसान खुराक, माता-पिता के नियंत्रण में';
 
   @override
+  String get nameTitle => 'हम आपको किस नाम से बुलाएँ?';
+
+  @override
+  String get nameSubtitle =>
+      'हम इसे होम और रिमाइंडर में इस्तेमाल करते हैं, जैसे “नयन, आपकी दवा का समय हो गया”।';
+
+  @override
+  String get nameHint => 'आपका पहला नाम';
+
+  @override
+  String get nameNote =>
+      'आप इसे बाद में अकाउंट में बदल सकते हैं। यह सिर्फ़ इसी फ़ोन पर रहता है।';
+
+  @override
+  String get nameRequired => 'कृपया अपना नाम लिखें';
+
+  @override
+  String get nameInvalid => 'सिर्फ़ अक्षरों का इस्तेमाल करें';
+
+  @override
   String get permissionsTitle => 'रिमाइंडर के लिए ज़रूरी अनुमतियाँ दें';
 
   @override
