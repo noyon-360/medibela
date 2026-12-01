@@ -49,11 +49,36 @@ class KeyConst {
   // Signed-in user
   // ===========================================================================
 
-  /// API access token. Reserved: no login yet (8 Account).
-  static const authToken = 'auth_token';
+  /// API access token. Used by `AuthStorageService`.
+  static const accessToken = 'access_token';
 
-  /// API refresh token. Reserved: no login yet (8 Account).
+  /// API refresh token. Used by `AuthStorageService`.
   static const refreshToken = 'refresh_token';
+
+  /// The signed-in user's server id. Used by `AuthStorageService`.
+  static const userId = 'user_id';
+
+  /// The signed-in user's role from the API. Used by `AuthStorageService`.
+  static const role = 'role';
+
+  /// The profile image URL. Used by `AuthStorageService`.
+  static const profileImage = 'profile_image';
+
+  /// The user's first name. Used by `AuthStorageService`.
+  static const firstName = 'first_name';
+
+  /// The user's last name. Used by `AuthStorageService`.
+  static const lastName = 'last_name';
+
+  /// The account username. Used by `AuthStorageService`.
+  static const username = 'username';
+
+  /// The account email. Used by `AuthStorageService`.
+  static const email = 'email';
+
+  /// The accounts saved on this device (JSON list) for account switching.
+  /// Used by `AuthStorageService`.
+  static const accountsList = 'accounts_list';
 
   // ===========================================================================
   // Groups
@@ -70,7 +95,18 @@ class KeyConst {
   ];
 
   /// The signed-in user's data: removed on logout.
-  static const userData = [authToken, refreshToken];
+  static const userData = [
+    accessToken,
+    refreshToken,
+    userId,
+    role,
+    profileImage,
+    firstName,
+    lastName,
+    username,
+    email,
+    accountsList,
+  ];
 
   /// Every key: removed by "Delete all my data".
   static const all = [...settings, ...userData];

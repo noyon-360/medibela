@@ -42,7 +42,7 @@ void main() {
   test('tokens are removed on logout', () {
     expect(
       KeyConst.userData,
-      containsAll([KeyConst.authToken, KeyConst.refreshToken]),
+      containsAll([KeyConst.accessToken, KeyConst.refreshToken]),
     );
   });
 }
